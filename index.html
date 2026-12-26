@@ -1,0 +1,1515 @@
+<title>人工智能训练师三级实操备考手册</title>
+<meta name="claude:search" content="人工智能训练师三级实操考试备考页面：汇总 40 道试题的 8 个任务群结构、五类作答形态，以及每类题型的作答步骤、易错点、Pandas 与 scikit-learn 与 ONNX Runtime 的知识点速查、交付文件与考场清单。适合考前熟悉题型、查答题模板和知识点。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<style>
+  :root{
+    --bg:#F3F6F8;
+    --surface:#FFFFFF;
+    --surface-2:#E8EFF3;
+    --ink:#11202E;
+    --ink-soft:#34485B;
+    --muted:#5E7286;
+    --line:#D1DDE6;
+    --line-strong:#A9BECC;
+    --accent:#0A6A6A;
+    --accent-strong:#075252;
+    --accent-soft:#DFF1EF;
+    --code-bg:#0C1824;
+    --code-fg:#DCE8F3;
+    --code-dim:#8AA1B6;
+    --code-line:#22374B;
+    --warn:#8A4A08;
+    --warn-soft:#FBEFE0;
+    --ok:#1E6A3A;
+    --ok-soft:#E2F2E8;
+    --radius:6px;
+    --serif:'Noto Serif SC','Source Han Serif SC','Songti SC',Georgia,serif;
+    --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+    --mono:'JetBrains Mono','Cascadia Code',Consolas,monospace;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0A131C;
+      --surface:#111E2A;
+      --surface-2:#162838;
+      --ink:#E6EEF6;
+      --ink-soft:#C4D2DF;
+      --muted:#8CA0B4;
+      --line:#22364A;
+      --line-strong:#3A5370;
+      --accent:#5AD1C4;
+      --accent-strong:#82E2D6;
+      --accent-soft:#0E2D2C;
+      --warn:#F0A75E;
+      --warn-soft:#2B1D0F;
+      --ok:#7BD19A;
+      --ok-soft:#12291B;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0A131C;
+    --surface:#111E2A;
+    --surface-2:#162838;
+    --ink:#E6EEF6;
+    --ink-soft:#C4D2DF;
+    --muted:#8CA0B4;
+    --line:#22364A;
+    --line-strong:#3A5370;
+    --accent:#5AD1C4;
+    --accent-strong:#82E2D6;
+    --accent-soft:#0E2D2C;
+    --warn:#F0A75E;
+    --warn-soft:#2B1D0F;
+    --ok:#7BD19A;
+    --ok-soft:#12291B;
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+    padding-left:max(16px,env(safe-area-inset-left,0px));
+    padding-right:max(16px,env(safe-area-inset-right,0px));
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0 0 auto;
+    height:env(safe-area-inset-top,0px);
+    background:var(--bg);
+    z-index:10;
+  }
+  .wrap{width:100%;max-width:940px;margin-inline:auto;min-width:0}
+  section[id], header[id]{scroll-margin-top:76px}
+  .topbar{
+    position:sticky;
+    top:env(safe-area-inset-top,0px);
+    z-index:30;
+    background:var(--bg);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding-block:9px;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .topbar .wrap::-webkit-scrollbar{display:none}
+  .brand{
+    font-family:var(--mono);
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:.1em;
+    color:var(--accent);
+    white-space:nowrap;
+  }
+  .nav{display:flex;gap:2px}
+  .nav a{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    text-decoration:none;
+    padding:5px 10px;
+    white-space:nowrap;
+    border-radius:999px;
+  }
+  .nav a:hover{background:var(--accent-soft);color:var(--accent-strong)}
+  .nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .masthead{padding-block:52px 38px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .masthead .wrap{position:relative;z-index:1}
+  .masthead::after{
+    content:"";
+    position:absolute;
+    right:-30px;top:-20px;
+    width:360px;height:260px;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:22px 22px;
+    opacity:.6;
+    -webkit-mask-image:radial-gradient(closest-side,#000 10%,transparent 100%);
+    mask-image:radial-gradient(closest-side,#000 10%,transparent 100%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:.16em;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--accent)}
+  h1{
+    font-family:var(--serif);
+    font-weight:900;
+    font-size:clamp(2rem,5.2vw,3.35rem);
+    line-height:1.24;
+    margin:14px 0 0;
+    text-wrap:balance;
+    letter-spacing:-.01em;
+  }
+  h1 .thin{
+    display:block;
+    font-weight:600;
+    font-size:.44em;
+    color:var(--muted);
+    letter-spacing:.08em;
+    margin-bottom:6px;
+  }
+  .lead{font-size:1.02rem;color:var(--ink-soft);max-width:64ch;margin:18px 0 0}
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    margin-top:32px;
+    border-top:1px solid var(--line-strong);
+    border-bottom:1px solid var(--line);
+  }
+  .stat{padding:14px 12px 11px;border-left:1px solid var(--line);min-width:0}
+  .stat:first-child{border-left:0;padding-left:0}
+  .stat b{
+    display:block;
+    font-family:var(--serif);
+    font-weight:900;
+    font-size:clamp(1.35rem,2.6vw,1.75rem);
+    line-height:1.15;
+    font-variant-numeric:tabular-nums;
+  }
+  .stat span{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;letter-spacing:.02em}
+  @media (max-width:760px){
+    .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .stat{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+    .stat:nth-child(-n+3){border-top:0}
+    .stat{padding-right:8px}
+  }
+
+  .sec{padding-block:48px 6px}
+  .sec + .sec{border-top:1px solid var(--line);margin-top:42px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .sec-no{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--accent)}
+  h2{
+    font-family:var(--serif);
+    font-weight:900;
+    font-size:clamp(1.55rem,3.4vw,2rem);
+    line-height:1.3;
+    margin:0;
+    text-wrap:balance;
+  }
+  .sec-intro{color:var(--ink-soft);max-width:68ch;margin:10px 0 0}
+  h3{
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:1.28rem;
+    line-height:1.4;
+    margin:34px 0 0;
+    text-wrap:balance;
+  }
+  h4{font-size:.97rem;font-weight:700;margin:0;color:var(--ink)}
+  p{margin:12px 0}
+  a{color:var(--accent);text-decoration-color:var(--line-strong);text-underline-offset:3px}
+  ul,ol{padding-left:1.25em;margin:8px 0}
+  li{margin:4px 0}
+  li::marker{color:var(--accent)}
+  strong{color:var(--ink);font-weight:700}
+  .dim{color:var(--muted)}
+  .accent{color:var(--accent-strong)}
+
+  .kicker{
+    font-family:var(--mono);
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.14em;
+    color:var(--accent);
+    text-transform:uppercase;
+    margin:22px 0 6px;
+  }
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 34px;margin-top:6px}
+  @media (max-width:720px){.cols{grid-template-columns:1fr}}
+
+  .modules{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  @media (max-width:720px){.modules{grid-template-columns:1fr}}
+  .mod{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px 12px;min-width:0}
+  .mod-no{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted)}
+  .mod h3{margin:2px 0 8px;font-size:1.1rem}
+  .mod ul{list-style:none;padding:0;margin:0;font-size:13.6px;color:var(--ink-soft)}
+  .mod li{padding:5px 0;border-top:1px dotted var(--line);display:flex;gap:10px;align-items:baseline}
+  .mod li:first-child{border-top:0}
+  .mod li .code-id{font-family:var(--mono);font-size:12px;color:var(--accent-strong);flex:none;width:38px}
+  .mod li b{color:var(--ink);font-weight:600}
+
+  .tbl-wrap{
+    overflow-x:auto;
+    margin-top:14px;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--surface);
+  }
+  table{border-collapse:collapse;width:100%;min-width:680px;font-size:13.6px;line-height:1.65}
+  th{
+    font-size:11.5px;
+    letter-spacing:.05em;
+    font-weight:700;
+    color:var(--muted);
+    text-align:left;
+    padding:10px 12px;
+    background:var(--surface-2);
+    border-bottom:1px solid var(--line);
+    white-space:nowrap;
+  }
+  td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+  tr:last-child td{border-bottom:0}
+  td strong{font-weight:600}
+  td .mono, .mono{font-family:var(--mono);font-size:12.3px}
+  td .code-id{font-family:var(--mono);font-size:12px;color:var(--accent-strong);font-weight:600;white-space:nowrap}
+  td .sm{font-size:12.5px;color:var(--muted)}
+
+  .tg{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+  .tg:first-of-type{border-top:0;padding-top:4px}
+  .tg-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+  .tg-code{
+    font-family:var(--mono);
+    font-weight:600;
+    font-size:12.5px;
+    padding:2px 8px;
+    background:var(--ink);
+    color:var(--bg);
+    border-radius:3px;
+    letter-spacing:.02em;
+  }
+  .tg-title{font-family:var(--serif);font-weight:700;font-size:1.24rem;margin:0;line-height:1.4}
+  .pill{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.05em;
+    padding:2px 8px;
+    border:1px solid var(--line-strong);
+    border-radius:999px;
+    color:var(--muted);
+    white-space:nowrap;
+  }
+  .pill.code{color:var(--accent-strong);border-color:var(--accent);background:var(--accent-soft)}
+  .pill.doc{color:var(--warn);border-color:var(--warn);background:var(--warn-soft)}
+  .pill.mix{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+  .facts{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:13px;color:var(--muted);margin-top:8px}
+  .facts b{color:var(--ink);font-weight:600}
+
+  .card-note{
+    background:var(--accent-soft);
+    border:1px solid var(--accent);
+    border-radius:var(--radius);
+    padding:14px 18px;
+    margin-top:18px;
+    font-size:14.2px;
+    color:var(--ink-soft);
+  }
+  .card-note strong{color:var(--accent-strong)}
+  .card-note.warn{background:var(--warn-soft);border-color:var(--warn)}
+  .card-note.warn strong{color:var(--warn)}
+  .card-note p:first-child{margin-top:0}
+  .card-note p:last-child{margin-bottom:0}
+
+  .memo{
+    margin:12px 0 0;
+    padding:2px 0 2px 16px;
+    border-left:2px solid var(--accent);
+    color:var(--ink-soft);
+    font-size:14.6px;
+  }
+  .memo p{margin:7px 0}
+  .memo strong{color:var(--ink)}
+
+  .code{
+    margin:10px 0 0;
+    background:var(--code-bg);
+    color:var(--code-fg);
+    border:1px solid var(--code-line);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .code-bar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:6px 12px;
+    background:rgba(255,255,255,.035);
+    border-bottom:1px solid var(--code-line);
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--code-dim);
+  }
+  .code pre{
+    margin:0;
+    padding:13px 16px 15px;
+    overflow-x:auto;
+    font-family:var(--mono);
+    font-size:12.7px;
+    line-height:1.72;
+    color:var(--code-fg);
+    tab-size:2;
+  }
+  .copy{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--code-dim);
+    background:transparent;
+    border:1px solid var(--code-line);
+    border-radius:3px;
+    padding:2px 8px;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .copy:hover{color:var(--code-fg);border-color:var(--code-dim)}
+  .copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  code.inl{
+    font-family:var(--mono);
+    font-size:.86em;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:1px 5px;
+    color:var(--accent-strong);
+    word-break:break-word;
+  }
+  .code code.inl{background:rgba(255,255,255,.06);border-color:var(--code-line);color:var(--code-fg)}
+  .warn-text{color:var(--warn)}
+
+  details.idx{
+    margin-top:16px;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--surface);
+    overflow:hidden;
+  }
+  details.idx summary{
+    cursor:pointer;
+    padding:11px 16px;
+    font-weight:600;
+    font-size:14px;
+    list-style:none;
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    align-items:baseline;
+  }
+  details.idx summary::-webkit-details-marker{display:none}
+  details.idx summary::after{
+    content:"展开目录";
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--accent);
+    letter-spacing:.04em;
+    font-weight:600;
+    white-space:nowrap;
+  }
+  details.idx[open] summary::after{content:"收起目录"}
+  details.idx summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .idx-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0 26px;
+    padding:4px 16px 14px;
+    border-top:1px solid var(--line);
+  }
+  @media (max-width:720px){.idx-grid{grid-template-columns:1fr}}
+  .idx-grid div{
+    display:flex;
+    gap:10px;
+    font-size:13.4px;
+    padding:5px 0;
+    border-bottom:1px dotted var(--line);
+    color:var(--ink-soft);
+    line-height:1.55;
+  }
+  .idx-grid .code-id{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--accent-strong);
+    flex:none;
+    width:38px;
+    padding-top:2px;
+  }
+
+  .type-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+  .type.feat{grid-column:span 2}
+  @media (max-width:760px){.type-grid{grid-template-columns:1fr} .type.feat{grid-column:auto}}
+  .type{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 12px;min-width:0}
+  .type .count{
+    font-family:var(--serif);
+    font-weight:900;
+    font-size:1.6rem;
+    line-height:1.1;
+    font-variant-numeric:tabular-nums;
+    color:var(--accent-strong);
+  }
+  .type .count small{font-family:var(--sans);font-weight:500;font-size:12px;color:var(--muted);margin-left:3px}
+  .type h4{margin:4px 0 3px;font-size:14.5px}
+  .type p{margin:0;font-size:12.8px;line-height:1.65;color:var(--muted)}
+  .type .sv{font-family:var(--mono);font-size:11.5px;color:var(--accent-strong);display:block;margin-top:4px}
+
+  .ref-h{display:flex;align-items:baseline;gap:10px;margin-top:30px}
+  .ref-h .tag{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.08em;font-weight:600}
+  .ref-h h3{margin:0}
+
+  .chk{display:grid;gap:7px;margin-top:14px}
+  .chk label{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:9px 12px;
+    cursor:pointer;
+    font-size:14px;
+    line-height:1.65;
+    color:var(--ink-soft);
+  }
+  .chk input{margin:5px 0 0;width:15px;height:15px;accent-color:var(--accent);flex:none}
+  .chk label:has(input:checked) span{color:var(--muted)}
+  .chk label:has(input:checked){border-color:var(--line-strong);background:var(--surface-2)}
+  .chk input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .foot{
+    margin-top:46px;
+    padding-block:22px 42px;
+    border-top:1px solid var(--line);
+    font-size:12.5px;
+    color:var(--muted);
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:6px 24px;
+  }
+  .foot .mono{font-size:11.5px}
+</style>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">AI 训练师 · 三级实操</span>
+    <nav class="nav" aria-label="页面目录">
+      <a href="#overview">考试全景</a>
+      <a href="#types">题型结构</a>
+      <a href="#skills">逐类技巧</a>
+      <a href="#ref">知识点速查</a>
+      <a href="#delivery">交付清单</a>
+    </nav>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">职业技能等级认定 · 三级 / 实操科目</div>
+    <h1><span class="thin">人工智能训练师</span>三级实操备考手册</h1>
+    <p class="lead">把 40 道模拟题按“8 个任务群 × 5 个变式”拆开看：先认清作答形态，再按流程补代码、填报告、写方案。每个任务群的代码框架与答题卷都同构，吃透一题即可迁移同组五题。</p>
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><b>40</b><span>道模拟试题</span></div>
+      <div class="stat" role="listitem"><b>8</b><span>个任务群</span></div>
+      <div class="stat" role="listitem"><b>4</b><span>个能力模块</span></div>
+      <div class="stat" role="listitem"><b>20</b><span>道代码实操</span></div>
+      <div class="stat" role="listitem"><b>20</b><span>道文档作答</span></div>
+      <div class="stat" role="listitem"><b>10–30</b><span>分钟 / 单题</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ 01 考试全景 ============ -->
+<section class="sec" id="overview">
+  <div class="sec-head"><span class="sec-no">01</span><h2>考试全景</h2></div>
+  <p class="sec-intro">题库由 40 个独立题目文件夹组成：一份模拟界面 HTML、一个素材目录（数据集、<code class="inl">.ipynb</code> 代码框架、<code class="inl">.docx</code> 答题卷、<code class="inl">.onnx</code> 模型）。编号规则是 <b>模块.任务群.变式</b>：例如 <code class="inl">2.1.3</code> 表示第 2 模块第 1 任务群的第 3 个场景变式。</p>
+
+  <div class="modules">
+    <div class="mod">
+      <div class="mod-no">模块一 · 业务</div>
+      <h3>业务数据处理与模块优化</h3>
+      <ul>
+        <li><span class="code-id">1.1</span><span><b>业务数据处理流程设计</b> · 代码填空，医疗 / 农业 / 金融 / 电商 / 交通</span></li>
+        <li><span class="code-id">1.2</span><span><b>业务模块效果优化</b> · 论述作答，情感识别 / 养老 / 金融 / 卖点 / 数智人</span></li>
+      </ul>
+    </div>
+    <div class="mod">
+      <div class="mod-no">模块二 · 数据</div>
+      <h3>数据清洗标注与模型开发</h3>
+      <ul>
+        <li><span class="code-id">2.1</span><span><b>数据清洗和标注流程设计</b> · 预处理代码 + 规范文档</span></li>
+        <li><span class="code-id">2.2</span><span><b>模型开发与测试</b> · sklearn 建模 + 测试报告</span></li>
+      </ul>
+    </div>
+    <div class="mod">
+      <div class="mod-no">模块三 · 产品</div>
+      <h3>数据分析与交互流程设计</h3>
+      <ul>
+        <li><span class="code-id">3.1</span><span><b>数据分析与优化</b> · 计算指标，填分析报告与优化方向</span></li>
+        <li><span class="code-id">3.2</span><span><b>交互流程设计</b> · ONNX 推理代码 + 人机交互方案</span></li>
+      </ul>
+    </div>
+    <div class="mod">
+      <div class="mod-no">模块四 · 培训</div>
+      <h3>培训大纲与实施指导</h3>
+      <ul>
+        <li><span class="code-id">4.1</span><span><b>培训大纲编写</b> · 为每章补写“学习目标”</span></li>
+        <li><span class="code-id">4.2</span><span><b>数据采集和处理指导</b> · 补全指导方案空白</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>八个任务群一览</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>任务群</th><th>单题时长</th><th>核心任务</th><th>作答与交付</th><th>五个变式</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="code-id">1.1</span><br>业务数据处理</td>
+          <td>30 min</td>
+          <td>读数据 → 规则判定 → 清洗 → 分组统计 → 保存</td>
+          <td>补全 ipynb，输出截图 jpg；导出 html；部分题保存 cleaned csv</td>
+          <td>医疗 · 农业 · 金融 · 电商 · 交通</td>
+        </tr>
+        <tr>
+          <td><span class="code-id">1.2</span><br>业务模块优化</td>
+          <td>30 min</td>
+          <td>找两个最强烈问题、解释不满原因；设计优化方案与预期效果</td>
+          <td>docx 两小问，纯文字论述</td>
+          <td>情感识别 · 养老监测 · 智慧金融 · 卖点生成 · 数智人</td>
+        </tr>
+        <tr>
+          <td><span class="code-id">2.1</span><br>清洗与标注流程</td>
+          <td>20 min</td>
+          <td>补全预处理全流程代码；写清洗 / 标注 / 特征工程规范</td>
+          <td>导出 html + 规范 docx（代码另存 cleaned csv）</td>
+          <td>燃油效率 · 低碳 · 信用评分 · 医疗 · 健康咨询</td>
+        </tr>
+        <tr>
+          <td><span class="code-id">2.2</span><br>模型开发与测试</td>
+          <td>20 min</td>
+          <td>训练模型、保存模型、评估指标、写测试报告</td>
+          <td>导出 html + 测试报告 docx（模型 pkl / 结果 txt 由代码生成）</td>
+          <td>Logistic · 线性+随机森林 · 随机森林+XGBoost · 线性+XGBoost · 决策树</td>
+        </tr>
+        <tr>
+          <td><span class="code-id">3.1</span><br>数据分析与优化</td>
+          <td>20 min</td>
+          <td>从产品运行数据算出统计指标，填报告；提 3 个优化方向与方案</td>
+          <td>docx（分析报告 + 优化方向），无代码交付</td>
+          <td>智能音箱 · 照明 · 健康手环 · 健康监测 · 环境控制</td>
+        </tr>
+        <tr>
+          <td><span class="code-id">3.2</span><br>交互流程设计</td>
+          <td>20 min</td>
+          <td>补全 ONNX 推理代码；写人机交互最优方式 / 流程 / 界面方案</td>
+          <td>导出 html + 结果截图 jpg + 交互方案 docx</td>
+          <td>ResNet 分类 · 手写数字 · 表情识别 · 花朵识别 · 人脸检测</td>
+        </tr>
+        <tr>
+          <td><span class="code-id">4.1</span><br>培训大纲</td>
+          <td>10 min</td>
+          <td>为大纲中缺“学习目标”的章节各补一句目标</td>
+          <td>docx，只补下划线/空白</td>
+          <td>Label Studio · 爬虫 · 数据清洗 · Pandas · 数据可视化</td>
+        </tr>
+        <tr>
+          <td><span class="code-id">4.2</span><br>数据采集处理指导</td>
+          <td>10 min</td>
+          <td>补全指导方案中的下划线空白（定义、步骤、目标）</td>
+          <td>docx，只补下划线/空白</td>
+          <td>智能零售 · 医疗影像 · 智能安防 · 自动驾驶 · 文化遗产</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details class="idx">
+    <summary>附：40 道试题完整目录（按任务群排列）</summary>
+    <div class="idx-grid">
+      <div><span class="code-id">1.1.1</span><span>智能医疗系统中的业务数据处理流程设计</span></div>
+      <div><span class="code-id">1.1.2</span><span>智能农业系统中的业务数据采集和处理流程设计</span></div>
+      <div><span class="code-id">1.1.3</span><span>金融机构信用评估系统中的业务数据审核流程设计</span></div>
+      <div><span class="code-id">1.1.4</span><span>电商平台用户行为分析系统的数据采集与处理流程设计</span></div>
+      <div><span class="code-id">1.1.5</span><span>智能交通系统的数据采集、处理和审核流程设计</span></div>
+      <div><span class="code-id">1.2.1</span><span>顾客评价情感识别业务模块效果优化</span></div>
+      <div><span class="code-id">1.2.2</span><span>老年人健康监测与管理服务业务模块效果优化</span></div>
+      <div><span class="code-id">1.2.3</span><span>智慧金融服务业务模块效果优化</span></div>
+      <div><span class="code-id">1.2.4</span><span>智能卖点生成系统业务模块效果优化</span></div>
+      <div><span class="code-id">1.2.5</span><span>腾讯云智能数智人系统业务模块效果优化</span></div>
+      <div><span class="code-id">2.1.1</span><span>智慧交通中燃油效率模型的数据清洗和标注流程设计</span></div>
+      <div><span class="code-id">2.1.2</span><span>低碳生活行为影响因素数据清洗和标注流程设计</span></div>
+      <div><span class="code-id">2.1.3</span><span>信用评分模型数据清洗和标注流程设计</span></div>
+      <div><span class="code-id">2.1.4</span><span>医疗研究数据清洗和标注设计</span></div>
+      <div><span class="code-id">2.1.5</span><span>健康与营养咨询数据预处理与数据规范设计</span></div>
+      <div><span class="code-id">2.2.1</span><span>智能信用评分 Logistic 回归模型开发与测试</span></div>
+      <div><span class="code-id">2.2.2</span><span>智慧交通中燃油效率随机森林模型开发与测试</span></div>
+      <div><span class="code-id">2.2.3</span><span>日常运动量随机森林预测模型开发与测试</span></div>
+      <div><span class="code-id">2.2.4</span><span>低碳生活行为影响因素预测线性回归模型开发与测试</span></div>
+      <div><span class="code-id">2.2.5</span><span>智能步数预测模型开发与测试</span></div>
+      <div><span class="code-id">3.1.1</span><span>智能音箱产品的数据分析与优化</span></div>
+      <div><span class="code-id">3.1.2</span><span>智能照明系统的数据分析与优化</span></div>
+      <div><span class="code-id">3.1.3</span><span>智能健康手环的数据分析与优化</span></div>
+      <div><span class="code-id">3.1.4</span><span>智能健康监测系统的数据分析与优化</span></div>
+      <div><span class="code-id">3.1.5</span><span>智能家居环境控制系统的数据分析与优化</span></div>
+      <div><span class="code-id">3.2.1</span><span>图像识别评估系统交互流程设计</span></div>
+      <div><span class="code-id">3.2.2</span><span>手写数字识别系统交互流程设计</span></div>
+      <div><span class="code-id">3.2.3</span><span>面部表情识别系统交互流程设计</span></div>
+      <div><span class="code-id">3.2.4</span><span>花朵智能识别系统交互流程设计</span></div>
+      <div><span class="code-id">3.2.5</span><span>人脸 AI 智能检测系统交互流程设计</span></div>
+      <div><span class="code-id">4.1.1</span><span>Label Studio 培训大纲编写</span></div>
+      <div><span class="code-id">4.1.2</span><span>爬虫培训大纲编写</span></div>
+      <div><span class="code-id">4.1.3</span><span>数据清洗培训大纲编写</span></div>
+      <div><span class="code-id">4.1.4</span><span>Pandas 数据清洗培训大纲编写</span></div>
+      <div><span class="code-id">4.1.5</span><span>Python 数据可视化培训大纲编写</span></div>
+      <div><span class="code-id">4.2.1</span><span>智能零售分析系统数据采集和处理指导</span></div>
+      <div><span class="code-id">4.2.2</span><span>AI 辅助的医疗影像诊断系统数据采集和处理指导</span></div>
+      <div><span class="code-id">4.2.3</span><span>AI 智能安防监控系统采集和处理指导</span></div>
+      <div><span class="code-id">4.2.4</span><span>自动驾驶汽车感知系统数据采集与标注指导</span></div>
+      <div><span class="code-id">4.2.5</span><span>智能化数据标注在文化遗产数字化保护中的应用指导</span></div>
+    </div>
+  </details>
+
+  <div class="card-note">
+    <p><strong>评分线索藏在注释里。</strong>部分 <code class="inl">.ipynb</code> 在每个空位后标注了分值（如 1.1.1 合计 22 分、1.1.4 合计 25 分、3.2.3 合计 19 分；2.1.1 的 7 个空标注 1–2 分）。先扫描“分值高、逻辑独立性强的空”（如 <code class="inl">pd.cut</code>、<code class="inl">np.where</code>、<code class="inl">groupby(...).apply</code>），不要在一两个读文件的小空上纠结。没有标分的空同样按空计分，尽量全部填满。</p>
+  </div>
+</section>
+
+<!-- ============ 02 题型结构 ============ -->
+<section class="sec" id="types">
+  <div class="sec-head"><span class="sec-no">02</span><h2>五类作答形态与结构</h2></div>
+  <p class="sec-intro">40 道题按“最终要完成什么任务”可归为五类：五组共 20 道代码补全题，其余 20 道各有各的文档形态。它们并非互斥——2.1、2.2、3.2 的代码题同时要交一份 docx；3.1 的 docx 里既填计算数值，也写优化方案。</p>
+
+  <div class="type-grid">
+    <div class="type feat">
+      <div class="count">20<small>题</small></div>
+      <h4>① 代码补全实操</h4>
+      <p>在给定 <code class="inl">.ipynb</code> 框架的下划线上填代码并跑通，交导出的 html；按题目要求另交截图 jpg 或清洗后的 csv。其中 2.1 / 2.2 / 3.2 还要交规范、测试报告或交互方案 docx。</p>
+      <span class="sv">1.1.x · 2.1.x · 2.2.x · 3.2.x</span>
+    </div>
+    <div class="type">
+      <div class="count">5<small>题</small></div>
+      <h4>② 数据统计分析</h4>
+      <p>从产品运行数据算出统计指标，填入分析报告表格，再提 3 个优化方向与对应解决方案。</p>
+      <span class="sv">3.1.x · docx</span>
+    </div>
+    <div class="type">
+      <div class="count">5<small>题</small></div>
+      <h4>③ 业务优化论述</h4>
+      <p>两小问：列举最强烈的两个问题并解释用户为何不满；设计优化方案、关键步骤与预期效果。</p>
+      <span class="sv">1.2.x · docx</span>
+    </div>
+    <div class="type">
+      <div class="count">5<small>题</small></div>
+      <h4>④ 培训大纲补全</h4>
+      <p>在培训大纲模板中，为缺“学习目标”的章节各补写一句学习目标，不动其它正文。</p>
+      <span class="sv">4.1.x · docx</span>
+    </div>
+    <div class="type">
+      <div class="count">5<small>题</small></div>
+      <h4>⑤ 指导方案补全</h4>
+      <p>在数据采集和处理指导方案的下划线空白处，补上贴合上下文的短语或短句。</p>
+      <span class="sv">4.2.x · docx</span>
+    </div>
+  </div>
+
+  <h3>三张“答题卷”的填法</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>文档类型</th><th>出现位置</th><th>作答形式</th><th>判分关注点</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>单元格式答题卷</td>
+          <td>1.2.x；2.1.x；2.2.x；3.1.x；3.2.x</td>
+          <td>“请勿修改答题卷，在指定单元格内填写答案”——表格框或编号段落</td>
+          <td>要点是否齐全、数值是否与运行结果一致、是否结合题干业务场景</td>
+        </tr>
+        <tr>
+          <td>下划线补全式</td>
+          <td>4.1.x；4.2.x</td>
+          <td>“在下划线上填写答案，请勿修改其他内容”——空白处写短语或一句话</td>
+          <td>与上下文语法、术语、并列结构是否贴合</td>
+        </tr>
+        <tr>
+          <td>报告式正文</td>
+          <td>2.2.x 测试报告；3.1.x 分析报告</td>
+          <td>性能表填数值 + “错误分析”“改进建议”写段落</td>
+          <td>指标含义、错误归因是否合理、建议是否可执行</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-note warn">
+    <p><strong>以“答案上传”清单为准。</strong>模拟界面底部列出的上传文件才是判分入口。题干文字偶尔与清单命名不一致（例如 3.1.x 题干写保存 <code class="inl">3.1.1-1.docx / 3.1.1-2.docx</code>，但上传清单只有 <code class="inl">3.1.1.docx</code>，模板本身已把两项内容合并在一份卷里；2.2.x 的平台清单只列 html + docx，而代码仍会生成 pkl / results / report 文件）。做题时：<b>按平台清单交文件，按模板填内容</b>，其余生成物留在考生文件夹即可。</p>
+  </div>
+</section>
+
+<!-- ============ 03 逐类答题技巧 ============ -->
+<section class="sec" id="skills">
+  <div class="sec-head"><span class="sec-no">03</span><h2>逐类答题技巧</h2></div>
+  <p class="sec-intro">每组 5 道变式共用一套代码框架或答题卷。做题前先读完整题干，圈出四个东西：<b>输入文件名、关键字段名、目标列（标签）、输出文件名</b>；它们就是所有空的答案来源。下面的代码写法按“同组通用”整理，题目里变量名不同时按框架里已给的变量替换。</p>
+
+  <!-- 1.1 -->
+  <div class="tg">
+    <div class="tg-head">
+      <span class="tg-code">1.1.x</span>
+      <h3 class="tg-title" style="margin:0">业务数据处理流程设计</h3>
+      <span class="pill code">代码 + 截图</span>
+      <span class="pill">30 min</span>
+    </div>
+    <div class="facts">
+      <span>素材 <b>csv + ipynb</b></span>
+      <span>上传 <b>html + 结果截图 jpg（×2–5）+ 部分题 cleaned csv</b></span>
+      <span>核心库 <b>pandas / numpy</b></span>
+    </div>
+    <div class="cols">
+      <div>
+        <div class="kicker">作答步骤</div>
+        <ol>
+          <li>先补第 1 个空：<code class="inl">pd.read_csv('文件名.csv')</code>，运行确认数据加载成功。</li>
+          <li>按小问顺序补空：先“规则判定”，再“分组统计”，最后“保存/输出”。</li>
+          <li>每补完一小问就运行，核对输出与题意（计数、占比、区间标签、异常数量）。</li>
+          <li>截图只截 <b>输出区域</b>，按“题号-序号.jpg”保存；最后整本导出 html。</li>
+        </ol>
+      </div>
+      <div>
+        <div class="kicker">高频易错点</div>
+        <ul>
+          <li><b>占比</b>要除以总行数 <code class="inl">len(data)</code> 或 <code class="inl">risk_counts.sum()</code>，不是 <code class="inl">.count()</code>。</li>
+          <li><code class="inl">pd.cut</code> 一定带题目要求的 <code class="inl">right=False</code>（左闭右开），否则边界值归错组。</li>
+          <li>年龄分段“≤25岁”的切点是 <code class="inl">[0,26,36,46,56,66,np.inf]</code>，不是 25。</li>
+          <li><code class="inl">between</code> 默认两端包含；条件取反用 <code class="inl">~</code>，组合用 <code class="inl">&amp;</code> / <code class="inl">|</code> 并加括号。</li>
+          <li>前向填充 <code class="inl">ffill</code>、后向填充 <code class="inl">bfill</code> 都要写；新版 pandas 若报 <code class="inl">fillna(method=)</code> 参数错误，改用 <code class="inl">data['Value'].ffill(inplace=True)</code>。</li>
+          <li>截图必须另存为 <b>jpg</b>，题号文件名不能错。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="kicker">1.1.x 高频空位 · 万能写法</div>
+    <div class="code">
+      <div class="code-bar"><span>1.1.x · pandas 关键空位</span><button class="copy" data-target="#c11" type="button">复制</button></div>
+      <pre id="c11"><code>data = pd.read_csv('patient_data.csv')                     # 读数据（换对应文件名）
+data['RiskLevel'] = np.where(data['DaysInHospital'] &gt; 7, '高风险患者', '低风险患者')
+risk_counts = data['RiskLevel'].value_counts()
+high_risk_ratio = risk_counts['高风险患者'] / len(data)      # 或 / risk_counts.sum()
+
+data['BMIRange'] = pd.cut(data['BMI'], bins=bmi_bins, labels=bmi_labels, right=False)
+bmi_risk_rate = data.groupby('BMIRange')['RiskLevel'].apply(lambda x: (x == '高风险患者').mean())
+bmi_patient_count = data['BMIRange'].value_counts()
+
+data.groupby('SensorType')['Value'].agg(['count', 'mean'])
+data[data['SensorType'].isin(['Temperature', 'Humidity'])].groupby(['Location', 'SensorType'])['Value'].mean().unstack()
+data['is_abnormal'] = np.where(((data['SensorType'] == 'Temperature') &amp; ((data['Value'] &lt; -10) | (data['Value'] &gt; 50))) |
+                               ((data['SensorType'] == 'Humidity') &amp; ((data['Value'] &lt; 0) | (data['Value'] &gt; 100))), True, False)
+data['is_abnormal'].sum()
+data['Value'].fillna(method='ffill', inplace=True)           # 前向填充
+data['Value'].fillna(method='bfill', inplace=True)           # 后向填充
+data.drop(columns=['is_abnormal']).to_csv('cleaned_sensor_data.csv', index=False)
+
+data.isnull().sum();  data.duplicated().sum()                # 1.1.3 完整性审核
+data['Age'].between(18, 70);  data['LoanAmount'] &lt; (data['Income'] * 5)
+data['Age'] = data['Age'].astype(int)                        # 1.1.4 / 1.1.5 类型转换
+(data['PurchaseAmount'] - data['PurchaseAmount'].mean()) / data['PurchaseAmount'].std()
+data.groupby('Gender')[['Speed', 'TravelDistance', 'TravelTime']].mean()</code></pre>
+    </div>
+    <p class="dim" style="font-size:13.5px;margin-top:8px">1.1.2 专项：<code class="inl">np.where</code> 的两个条件分别对应温度（低于 -10 或高于 50）与湿度（低于 0 或高于 100）；1.1.5 的异常值筛选用四个 <code class="inl">between</code> 取交集；年龄段统计最后加 <code class="inl">.value_counts().sort_index()</code> 让区间按顺序显示。</p>
+  </div>
+
+  <!-- 1.2 -->
+  <div class="tg">
+    <div class="tg-head">
+      <span class="tg-code">1.2.x</span>
+      <h3 class="tg-title" style="margin:0">业务模块效果优化</h3>
+      <span class="pill doc">论述 · docx</span>
+      <span class="pill">30 min</span>
+    </div>
+    <div class="facts">
+      <span>素材 <b>答题卷 docx</b></span>
+      <span>上传 <b>单个 docx</b></span>
+      <span>两小问 <b>问题与不满原因 / 优化方案与效果</b></span>
+    </div>
+    <div class="cols">
+      <div>
+        <div class="kicker">作答步骤</div>
+        <ol>
+          <li>第一问按“<b>现象 + 后果</b>”两句写：是什么问题，导致什么业务/体验损失，所以用户不满。</li>
+          <li>问题优先从题干给出的关键词里选（准确率、响应速度、界面/操作、个性化）；每个问题单独成段。</li>
+          <li>第二问按“<b>目标 → 数据 → 模型 → 工程 → 交互 → 评估</b>”六步写方案，每步一句具体措施。</li>
+          <li>收尾一段写预期效果，尽量量化：准确率、响应时间、满意度、人力成本。</li>
+        </ol>
+      </div>
+      <div>
+        <div class="kicker">高频易错点</div>
+        <ul>
+          <li>只列问题不解释“为什么不满”，第一问丢一半分。</li>
+          <li>方案空泛（“加强优化”“提升体验”），没有可执行步骤。</li>
+          <li>没写“期望优化效果”，或效果与问题不对应。</li>
+          <li>不结合题干场景：1.2.1 情感识别、1.2.2 养老心率、1.2.3 金融、1.2.4 卖点生成、1.2.5 数智人，方案对象要写清楚。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="kicker">可直接套用的作答框架</div>
+    <div class="memo">
+      <p><strong>问题一：</strong>（现象）识别准确率不高 / 响应慢 / 操作复杂 / 缺乏个性化。<strong>不满原因：</strong>结果偏差导致业务决策失误，用户需要重复操作或等待，信任感下降，体验变差。</p>
+      <p><strong>问题二：</strong>（现象）……。<strong>不满原因：</strong>……。</p>
+      <p><strong>优化方案：</strong>① 明确指标目标（准确率、时延、满意度）；② 数据层——扩充样本、清洗噪声、统一标注规范；③ 模型层——微调/更换模型、补充知识库与规则、定期迭代；④ 工程层——缓存、异步、模型压缩与扩容降低时延；⑤ 交互层——简化操作路径、结果可视化、保留人工复核入口；⑥ 评估层——A/B 测试、持续监控指标。</p>
+      <p><strong>预期效果：</strong>准确率提升、响应时间缩短、个性化程度提高，用户满意度与业务转化提升。</p>
+    </div>
+  </div>
+
+  <!-- 2.1 -->
+  <div class="tg">
+    <div class="tg-head">
+      <span class="tg-code">2.1.x</span>
+      <h3 class="tg-title" style="margin:0">数据清洗和标注流程设计</h3>
+      <span class="pill code">代码 + 规范 docx</span>
+      <span class="pill">20 min</span>
+    </div>
+    <div class="facts">
+      <span>素材 <b>数据集 + ipynb + 答题卷 docx</b></span>
+      <span>上传 <b>html + docx</b>（代码另存 cleaned csv）</span>
+      <span>核心库 <b>pandas / sklearn</b></span>
+    </div>
+    <div class="cols">
+      <div>
+        <div class="kicker">作答步骤</div>
+        <ol>
+          <li>读文件：csv 用 <code class="inl">read_csv</code>（2.1.4 是 GBK 编码）；xlsx 用 <code class="inl">read_excel</code>。</li>
+          <li>按固定链路补空：检查（info / isnull / duplicated）→ 清洗（去重、缺失、异常）→ 类型转换 → 标准化/归一化 → 选特征 → 划分 8:2 → 保存。</li>
+          <li>确认字段名照抄数据里的原名（含空格、标点），不要手打改写。</li>
+          <li>docx 写 2–3 条清洗规范 + 2–3 条标注/特征工程规范（条数按模板括号里的最高分写满）。</li>
+        </ol>
+      </div>
+      <div>
+        <div class="kicker">高频易错点</div>
+        <ul>
+          <li>标准化与归一化别混：2.1.1 / 2.1.2 用 <code class="inl">StandardScaler</code>（z-score），2.1.3 / 2.1.4 用 <code class="inl">MinMaxScaler</code>（到 [0,1]）。</li>
+          <li><code class="inl">StandardScaler().fit_transform(df[cols])</code> 返回的是数组，要赋回 <code class="inl">df[cols]</code>。</li>
+          <li>目标变量：2.1.1 是 <code class="inl">mpg</code>；2.1.2 是最后一列 <code class="inl">低碳行为积极性</code>；2.1.3 是 <code class="inl">SeriousDlqin2yrs</code>。</li>
+          <li>2.1.3 的 IQR 异常值：<code class="inl">Q1 = data[numeric_cols].quantile(0.25)</code>、<code class="inl">Q3</code>、<code class="inl">IQR = Q3 - Q1</code>，按列广播后 <code class="inl">.any(axis=1)</code> 取行。</li>
+          <li>2.1.4 列名重命名是 <code class="inl">病人ID → 患者ID</code>，日期列先 <code class="inl">pd.to_datetime</code> 才能相减 <code class="inl">.dt.days</code>。</li>
+          <li>保存固定 <code class="inl">to_csv('2.1.x_cleaned_data.csv', index=False)</code>；题目题干写的文件名以题干为准。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="kicker">2.1.x 高频空位 · 万能写法</div>
+    <div class="code">
+      <div class="code-bar"><span>2.1.x · 清洗预处理链路</span><button class="copy" data-target="#c21" type="button">复制</button></div>
+      <pre id="c21"><code>data = pd.read_csv('auto-mpg.csv')                          # 2.1.4 加 encoding='gbk'
+data = pd.read_excel('大学生低碳生活行为的影响因素数据集.xlsx')  # 2.1.2
+data.head(); data.info(); data.describe(); data.dtypes; data.isnull().sum()
+data = data.dropna();  data = data.drop_duplicates()
+data['horsepower'] = pd.to_numeric(data['horsepower'], errors='coerce')
+data.rename(columns={'病人ID': '患者ID'}, inplace=True)
+data['诊断延迟'] = (data['诊断日期'] - data['就诊日期']).dt.days
+Q1 = data[numeric_cols].quantile(0.25); Q3 = data[numeric_cols].quantile(0.75); IQR = Q3 - Q1
+data[numerical_features] = StandardScaler().fit_transform(data[numerical_features])      # 2.1.1 / 2.1.2
+data_cleaned[numeric_cols] = MinMaxScaler().fit_transform(data_cleaned[numeric_cols])    # 2.1.3
+columns_to_normalize = ['年龄', '体重', '身高']                                            # 2.1.4
+data[columns_to_normalize] = scaler.fit_transform(data[columns_to_normalize])
+selected_features = ['cylinders', 'displacement', 'horsepower', 'weight',
+                     'acceleration', 'model year', 'origin']                             # 2.1.1
+X = data[selected_features];  y = data['mpg']
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+data.to_csv('2.1.x_cleaned_data.csv', index=False)</code></pre>
+    </div>
+    <div class="kicker">规范 docx 的写法（按模板条数写满）</div>
+    <div class="cols">
+      <div>
+        <p style="margin-top:4px"><strong>数据清洗规范（2–3 分）</strong>——每条一句，覆盖三个动作：</p>
+        <ul>
+          <li>缺失值：统计每列缺失比例，按业务选择删除或均值/中位数/众数、前后向填充；</li>
+          <li>异常值：用箱线图 / IQR（1.5 倍四分位距）或业务阈值（如年龄 18–70、车速 0–200）识别并处理；</li>
+          <li>重复值：整行去重并记录删除行数；</li>
+          <li>格式与类型：日期统一 <code class="inl">yyyy-mm-dd</code>，数值列 <code class="inl">pd.to_numeric(errors='coerce')</code>，删除非法记录；</li>
+          <li>量纲：标准化 / 归一化统一到同一尺度。</li>
+        </ul>
+      </div>
+      <div>
+        <p style="margin-top:4px"><strong>数据标注 / 特征工程规范（2–3 分）</strong>：</p>
+        <ul>
+          <li>明确标注对象、类别定义与标签取值（目标列是谁）；</li>
+          <li>明确标注格式、存放位置与命名；</li>
+          <li>标注前培训，统一口径；双人标注或抽样复核，保证一致性；</li>
+          <li>划分训练/测试集（8:2，固定随机种子），先划分再做标准化，避免数据泄漏；</li>
+          <li>特征工程：按业务相关性与重要性选特征，构造衍生特征，分类变量用 One-Hot / LabelEncoder 编码。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.2 -->
+  <div class="tg">
+    <div class="tg-head">
+      <span class="tg-code">2.2.x</span>
+      <h3 class="tg-title" style="margin:0">模型开发与测试</h3>
+      <span class="pill code">代码 + 测试报告</span>
+      <span class="pill">20 min</span>
+    </div>
+    <div class="facts">
+      <span>素材 <b>数据集 + ipynb + 测试报告 docx</b></span>
+      <span>上传 <b>html + docx</b></span>
+      <span>代码生成 <b>model.pkl / results.txt / report.txt</b></span>
+      <span>核心库 <b>sklearn / xgboost / pickle / joblib</b></span>
+    </div>
+    <div class="cols">
+      <div>
+        <div class="kicker">作答步骤</div>
+        <ol>
+          <li>读数据 → 看任务类型：分类（2.2.1 Logistic）还是回归（2.2.2–2.2.5）。</li>
+          <li>写 <code class="inl">train_test_split(X, y, test_size=0.2, random_state=42)</code> → <code class="inl">model.fit</code> → <code class="inl">pickle.dump</code> → <code class="inl">predict</code>。</li>
+          <li>按框架把指标填进 <code class="inl">report.txt</code>：分类用 <code class="inl">classification_report</code> / <code class="inl">accuracy_score</code>；回归用 MSE / MAE / R²。</li>
+          <li>跑完复制真实数值填 docx 的性能表；错误分析与改进建议各写 3–4 条。</li>
+        </ol>
+      </div>
+      <div>
+        <div class="kicker">高频易错点</div>
+        <ul>
+          <li>保存模型要 <code class="inl">with open(..., 'wb') as f: pickle.dump(model, f)</code>；2.2.4 用 <code class="inl">joblib.dump(model, model_filename)</code>。</li>
+          <li>2.2.2 标题写“随机森林”，但前半段先建 <code class="inl">LinearRegression</code> 管道、后半段才 <code class="inl">RandomForestRegressor</code>，按框架里的模型名填空。</li>
+          <li>2.2.3 导入名是 <code class="inl">xgb.XGBRegressor</code>；2.2.4 直接 <code class="inl">XGBRegressor</code>，注意框架顶部 import。</li>
+          <li>2.2.1 类别不平衡：<code class="inl">SMOTE().fit_resample(X_train, y_train)</code> 只对训练集重采样，再用测试集预测。</li>
+          <li>2.2.5 目标列是 <code class="inl">daily_steps</code>；分类变量先 <code class="inl">pd.get_dummies(X)</code>。</li>
+          <li>结果 txt 分隔符按框架：2.2.4 / 2.2.5 是 <code class="inl">sep='\t'</code>；列名 <code class="inl">列名</code> 与框架一致。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="kicker">2.2.x 高频空位 · 万能写法</div>
+    <div class="code">
+      <div class="code-bar"><span>2.2.x · 训练 / 保存 / 评估</span><button class="copy" data-target="#c22" type="button">复制</button></div>
+      <pre id="c22"><code>X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+model = LogisticRegression(max_iter=1000)                    # 2.2.1
+model.fit(X_train, y_train)
+with open('2.2.1_model.pkl', 'wb') as file:
+    pickle.dump(model, file)
+y_pred = model.predict(X_test)
+accuracy = accuracy_score(y_test, y_pred)
+report = classification_report(y_test, y_pred, zero_division=1)
+X_resampled, y_resampled = SMOTE(random_state=42).fit_resample(X_train, y_train)
+
+pipeline = Pipeline([('scaler', StandardScaler()), ('linreg', LinearRegression())])     # 2.2.2
+pipeline.fit(X_train, y_train);  y_pred = pipeline.predict(X_test)
+pipeline.score(X_test, y_test)
+rf_model = RandomForestRegressor(n_estimators=100, random_state=42)                      # 2.2.2 / 2.2.3
+xgb_model = xgb.XGBRegressor(n_estimators=100, random_state=42)                          # 2.2.3
+xgb_model = XGBRegressor(n_estimators=1000, learning_rate=0.05, max_depth=5,
+                         subsample=0.8, colsample_bytree=0.8)                           # 2.2.4
+model = DecisionTreeRegressor(random_state=42)                                           # 2.2.5
+mean_squared_error(y_test, y_pred);  mean_absolute_error(y_test, y_pred);  r2_score(y_test, y_pred)
+X = pd.get_dummies(X)                                        # 2.2.3 / 2.2.5
+joblib.dump(model, model_filename)                           # 2.2.4
+results.to_csv('2.2.x_results.txt', index=False, sep='\t')</code></pre>
+    </div>
+    <div class="kicker">测试报告 docx · 三段式模板</div>
+    <div class="memo">
+      <p><strong>1. 模型性能：</strong>照抄运行输出。分类报告看两个类别（0 没有严重逾期 / 1 有严重逾期）的 precision、recall、f1-score、support；回归报告看训练集得分、测试集得分、MSE、MAE、R²。数值保留与原输出一致的位数。</p>
+      <p><strong>2. 错误分析：</strong>① 类别不平衡，多数类样本多，模型偏向多数类，少数类召回低；② 特征与目标关系非线性或关键特征缺失（如共线性、特征量纲不一致）；③ 数据含异常值、噪声或缺失处理不当；④ 训练集/测试集样本分布有差异；⑤ 模型欠拟合或过拟合（训练分与测试分差距大）；⑥ 超参数未调优、划分随机性影响结果。</p>
+      <p><strong>3. 改进建议：</strong>① 做特征工程与特征选择；② 用 SMOTE / 类别权重处理不平衡（2.2.1 已示范）；③ 调参（树的数量、深度、学习率）或换模型 / 集成模型；④ 清洗异常数据、扩充样本、交叉验证；⑤ 合理选择评估指标（不平衡分类看 recall / F1，回归同时看 MSE 与 R²）；⑥ 对比纠正前后的指标（如 XGBoost 与线性回归的 MSE / R²）。</p>
+    </div>
+  </div>
+
+  <!-- 3.1 -->
+  <div class="tg">
+    <div class="tg-head">
+      <span class="tg-code">3.1.x</span>
+      <h3 class="tg-title" style="margin:0">智能产品数据分析与优化</h3>
+      <span class="pill doc">数据分析报告 · docx</span>
+      <span class="pill">20 min</span>
+    </div>
+    <div class="facts">
+      <span>素材 <b>xlsx（部分含两个 sheet）</b></span>
+      <span>上传 <b>单个 docx</b></span>
+      <span>核心动作 <b>统计计算 + 填表 + 写优化方向</b></span>
+    </div>
+    <div class="cols">
+      <div>
+        <div class="kicker">作答步骤</div>
+        <ol>
+          <li>先用 pandas 或 Excel 透视表把模板要求的指标算出来（见下表“每道题算什么”）。</li>
+          <li>把数值填进 docx 表格对应单元格，保留 1–2 位小数。</li>
+          <li>功能 / 场景按出现次数或频次分“较常 / 适中 / 较少”三档，三档用同一套规则，并注意模板里给定的时段划分。</li>
+          <li>写 3 个优化方向：每个都从数据发现出发（哪项响应慢、哪个功能低频、哪个时段能耗高），配一条具体可执行的方案。</li>
+        </ol>
+      </div>
+      <div>
+        <div class="kicker">高频易错点</div>
+        <ul>
+          <li>时段边界照模板写：3.1.2 是 06–12 / 12–18 / 18–24；3.1.5 是 06–12 / 13–18 / 19–05；3.1.3 是 06–08 / 17–20 / 其余。</li>
+          <li>3.1.3 统计平均步数时 <b>不计步数为 0 的时段</b>；数据分两个 sheet，别只读第一个。</li>
+          <li>3.1.4 模板已注明映射：收缩压+舒张压 → 血压监测，血糖 → 血糖检测，体脂 → 体脂分析。</li>
+          <li>响应时间长/中/短的“功能”要落到功能名称，不是时间段。</li>
+          <li>优化方向不能空泛，要带对象与手段（如“针对响应较长的 X 功能，缓存热点请求 + 异步处理”）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="kicker">每道题算什么</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>题号</th><th>数据对象</th><th>模板要求统计的指标</th></tr></thead>
+        <tbody>
+          <tr><td><span class="code-id">3.1.1</span></td><td>智能音箱（用户ID / 时间戳 / 功能调用类型 / 响应时间）</td><td>最常使用的功能；最受欢迎与较少使用的功能；响应时间较长 / 适中 / 较短的功能</td></tr>
+          <tr><td><span class="code-id">3.1.2</span></td><td>智能照明（时间戳 / 用户 / 亮度 / 色温 / 场景 / 响应时间）</td><td>06–12、12–18、18–24 三个时段的平均亮度、平均色温；场景使用频率分三档；平均响应时间与延迟瓶颈</td></tr>
+          <tr><td><span class="code-id">3.1.3</span></td><td>智能健康手环（sheet1：用户 / 日期 / 步数；sheet2：用户 / 时间戳 / 功能调用类型 / 传输延迟）</td><td>06–08、17–20、其余时段的平均步数（剔除 0 步）；最受关注 / 较少关注的指标；平均延迟时间与影响因素</td></tr>
+          <tr><td><span class="code-id">3.1.4</span></td><td>智能健康监测（时间戳 / 收缩压 / 舒张压 / 血糖 / 体脂分析 / 响应时间）</td><td>指标变化趋势、高风险时段与安全时段；受青睐 / 较少使用的功能；响应时间三档</td></tr>
+          <tr><td><span class="code-id">3.1.5</span></td><td>智能家居环境控制（时间戳 / 温度 / 湿度 / 光照水平 / 响应时间 / 能源消耗）</td><td>06–12、13–18、19–05 三个时段的平均温度 / 湿度 / 光照；平均响应时间与影响因素；平均能源消耗与节能潜力</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="kicker">用 pandas 快速算（也可用 Excel 透视表）</div>
+    <div class="code">
+      <div class="code-bar"><span>3.1.x · 统计口径</span><button class="copy" data-target="#c31" type="button">复制</button></div>
+      <pre id="c31"><code># 3.1.2 / 3.1.5 时间戳是 Excel 序列号时先转换
+df['时间戳'] = pd.to_datetime(df['时间戳'], unit='D', origin='1899-12-30')
+df['小时'] = df['时间戳'].dt.hour                        # 然后按模板时段 .between(6, 11) 等筛选
+
+# 功能 / 场景频次与响应时间
+df['功能调用类型'].value_counts()                        # 最常 / 最少使用
+df.groupby('功能调用类型')['响应时间'].mean().sort_values(ascending=False)
+df.groupby('功能调用类型')['响应时间'].agg(['count', 'mean'])
+
+# 分时段指标
+df[df['小时'].between(6, 11)].groupby('用户', group_keys=False)['步数'].mean()  # 3.1.3 记得先过滤步数 > 0
+
+# 3.1.3 两个 sheet
+sheet1 = pd.read_excel('智能健康手环数据集.xlsx', sheet_name=0)
+sheet2 = pd.read_excel('智能健康手环数据集.xlsx', sheet_name=1)</code></pre>
+    </div>
+
+    <div class="kicker">优化方向怎么写</div>
+    <div class="memo">
+      <p><strong>方向 1：</strong>针对【数据发现，如某功能平均响应时间最长】。 <strong>解决方案：</strong>【具体动作，如优化模型推理、加缓存、异步处理、限流】；预期【指标改善】。</p>
+      <p><strong>方向 2：</strong>针对【低频功能 / 某时段指标异常】。 <strong>解决方案：</strong>【简化入口、引导提示、个性化推荐、定时策略】。</p>
+      <p><strong>方向 3：</strong>针对【能耗高 / 同步慢 / 偏好差异】。 <strong>解决方案：</strong>【批量传输、数据压缩、分时控制、用户画像自适应】。</p>
+    </div>
+  </div>
+
+  <!-- 3.2 -->
+  <div class="tg">
+    <div class="tg-head">
+      <span class="tg-code">3.2.x</span>
+      <h3 class="tg-title" style="margin:0">智能识别系统交互流程设计</h3>
+      <span class="pill code">ONNX 推理 + 交互 docx</span>
+      <span class="pill">20 min</span>
+    </div>
+    <div class="facts">
+      <span>素材 <b>onnx + 图片 + labels + ipynb + docx</b></span>
+      <span>上传 <b>html + 结果截图 jpg + 交互方案 docx</b></span>
+      <span>核心库 <b>onnxruntime / PIL / numpy / scipy / cv2</b></span>
+    </div>
+    <div class="cols">
+      <div>
+        <div class="kicker">作答步骤</div>
+        <ol>
+          <li>看懂模型四步：加载会话 → 加载标签 → 图片预处理 → <code class="inl">session.run</code> → 后处理输出。</li>
+          <li>逐空补：会话名、图片路径、<code class="inl">convert</code> 模式（RGB 还是 L 灰度）、输入输出名、run、softmax / argmax / 排序。</li>
+          <li>运行后截图输出（Top-5 概率、预测类别或人脸框总数 + 结果图），保存 <code class="inl">3.2.x-1.jpg</code>。</li>
+          <li>docx 写“人机交互最优方式”：至少写 3 条，最好 5–6 条，分点清晰（模板注明答对 3 条以上得分）。</li>
+        </ol>
+      </div>
+      <div>
+        <div class="kicker">高频易错点</div>
+        <ul>
+          <li>输入形状要对：分类模型 <code class="inl">(1, 3, 224, 224)</code> 或 <code class="inl">(1, 1, 64, 64)</code>，MNIST 两次 <code class="inl">np.expand_dims</code> 补 batch 与 channel。</li>
+          <li>色彩模式：ResNet / 花朵用 <code class="inl">convert('RGB')</code>，MNIST / 表情用 <code class="inl">convert('L')</code>。</li>
+          <li>归一化方式来自题目给的预处理函数，不要自己改；人脸检测是 <code class="inl">(image - 127) / 128</code> 再 <code class="inl">transpose([2,0,1])</code>。</li>
+          <li><code class="inl">session.run([output_name], {input_name: img})[0]</code> 输出是 logits，要 <code class="inl">scipy.special.softmax(output, axis=-1)</code>。</li>
+          <li>Top-5：<code class="inl">np.argsort(prob)[-5:][::-1]</code>；MNIST / 表情：<code class="inl">np.argmax(logits)</code>。</li>
+          <li>标签要与索引对应：<code class="inl">labels[idx]</code> 或 <code class="inl">list(emotion_table.keys())[idx]</code>。</li>
+          <li>Pillow 新版若报 <code class="inl">ANTIALIAS</code> 不存在，改用 <code class="inl">Image.BILINEAR</code> / <code class="inl">Image.Resampling.LANCZOS</code>（只改这一处，别动其它给定代码）。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="kicker">3.2.x 高频空位 · 万能写法</div>
+    <div class="code">
+      <div class="code-bar"><span>3.2.x · onnxruntime 推理</span><button class="copy" data-target="#c32" type="button">复制</button></div>
+      <pre id="c32"><code># 通用四步：建会话 → 取输入名 → 预处理 → run
+session = ort.InferenceSession('resnet.onnx')                # 3.2.1
+ort_session = onnxruntime.InferenceSession('mnist.onnx')     # 3.2.2
+ort_session = ort.InferenceSession('emotion-ferplus.onnx')   # 3.2.3
+session = ort.InferenceSession('flower-detection.onnx')      # 3.2.4
+ort_session = ort.InferenceSession('version-RFB-320.onnx')   # 3.2.5
+input_name = session.get_inputs()[0].name
+output_name = session.get_outputs()[0].name
+
+image = Image.open('img_test.jpg').convert('RGB')            # 3.2.1（MNIST / 表情用 'L'）
+processed_image = preprocess_image(image)
+output = session.run([output_name], {input_name: processed_image})[0]
+probabilities = scipy.special.softmax(output, axis=-1)
+top5_idx = np.argsort(probabilities)[-5:][::-1]
+top5_prob = probabilities[top5_idx]
+
+# 3.2.2 MNIST：灰度 28×28 → 加 batch 和 channel → argmax
+image_array = np.array(image, dtype=np.float32)
+image_array = np.expand_dims(image_array, axis=0)
+image_array = np.expand_dims(image_array, axis=0)
+ort_outs = ort_session.run(None, {ort_session.get_inputs()[0].name: image_array})
+predicted_class = np.argmax(ort_outs[0])
+
+# 3.2.3 表情：标签映射 + argmax + 索引回查
+emotion_table = {'neutral': 0, 'happiness': 1, 'surprise': 2, 'sadness': 3,
+                 'anger': 4, 'disgust': 5, 'fear': 6, 'contempt': 7}
+ort_outs = ort_session.run(None, ort_inputs)
+predicted_label = np.argmax(ort_outs[0])
+predicted_emotion = list(emotion_table.keys())[predicted_label]
+
+# 3.2.4 花朵：softmax → argmax → 百分比 → 标签
+accuracy = scipy.special.softmax(output, axis=-1)
+predicted_idx = np.argmax(accuracy)
+prob_percentage = accuracy[predicted_idx] * 100
+predicted_label = labels[predicted_idx]
+
+# 3.2.5 人脸检测：读标签 / 读图 / 缩放 / 归一化 / 推理
+class_names = [name.strip() for name in open('voc-model-labels.txt').readlines()]
+input_name = ort_session.get_inputs()[0].name
+orig_image = cv2.imread(img_path)
+image = cv2.resize(image, (320, 240))
+image_mean = np.array([127, 127, 127])
+image = (image - image_mean) / 128
+image = np.transpose(image, [2, 0, 1])
+image = np.expand_dims(image, axis=0)
+confidences, boxes = ort_session.run(None, {input_name: image})</code></pre>
+    </div>
+    <div class="kicker">人机交互 docx · 至少 3 条得分点</div>
+    <div class="memo">
+      <p><strong>输入层：</strong>提供清晰的示例与格式提示（支持的格式、尺寸），支持拖拽 / 批量上传，自动校验并给出错误提示。</p>
+      <p><strong>预处理自动化：</strong>系统自动完成裁剪、缩放、灰度、归一化等步骤，用户无需了解模型输入要求。</p>
+      <p><strong>结果呈现：</strong>展示 Top-K 类别与置信度 / 概率，检测任务在图上绘制标注框并给出统计数量，结果可视化、可解释。</p>
+      <p><strong>人工兜底：</strong>置信度低于阈值时提示“结果不确定”，提供人工复核 / 修正入口，保留人工确认环节。</p>
+      <p><strong>反馈闭环：</strong>用户可对结果点赞 / 纠错，反馈数据回流用于模型迭代与再训练。</p>
+      <p><strong>性能与安全：</strong>本地或边缘推理降低响应时延；上传数据脱敏、加密传输，结果可导出报告。</p>
+      <p><strong>3.2.5 界面方案：</strong>页面分上传区、图像预览区、检测结果区（框选标注）、统计区（人脸数量）与参数区（置信度阈值）；流程为“上传图片 → 自动检测 → 展示框与数量 → 人工确认/调整 → 导出结果报告”。</p>
+    </div>
+  </div>
+
+  <!-- 4.1 -->
+  <div class="tg">
+    <div class="tg-head">
+      <span class="tg-code">4.1.x</span>
+      <h3 class="tg-title" style="margin:0">培训大纲编写</h3>
+      <span class="pill doc">文档补全 · docx</span>
+      <span class="pill">10 min</span>
+    </div>
+    <div class="facts">
+      <span>素材 <b>大纲 docx</b></span>
+      <span>上传 <b>docx</b></span>
+      <span>动作 <b>为缺“学习目标”的章节各补一句</b></span>
+    </div>
+    <div class="cols">
+      <div>
+        <div class="kicker">作答步骤</div>
+        <ol>
+          <li>扫一眼每章标题与“内容”列表，确认这一章要教什么。</li>
+          <li>在“学习目标：”后用一句“动词 + 内容”补齐；同一份大纲里的目标句式保持平行。</li>
+          <li>只补空白，不改原文的标题、编号和内容。</li>
+        </ol>
+      </div>
+      <div>
+        <div class="kicker">高频易错点</div>
+        <ul>
+          <li>动词不分层级：了解（概念）＜理解（原理）＜掌握（方法/操作）＜能运用（项目）。</li>
+          <li>目标写成口号（“提高能力”），没对应本章知识点。</li>
+          <li>时间只有 10 分钟，不要写长段落，一句话即可。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="kicker">4.1.1 示例填法（同组五题按同样句式）</div>
+    <div class="memo">
+      <p><strong>数据标注基础理论：</strong>了解数据标注的概念、类型及其在人工智能中的重要作用。</p>
+      <p><strong>Label Studio 简介与安装：</strong>掌握 Label Studio 的安装配置、界面与基本操作。</p>
+      <p><strong>文本数据标注：</strong>掌握文本分类、命名实体识别、情感分析等文本标注方法。</p>
+      <p><strong>图像数据标注：</strong>掌握图像分类、目标检测、图像分割等图像标注方法。</p>
+      <p><strong>视频数据标注：</strong>了解动作识别、事件检测等视频标注方法。</p>
+      <p class="dim">通用句式：<b>了解 / 理解 / 掌握 + 本章核心概念或工具 + 的方法（操作）</b>。4.1.2 的章节是爬虫理论、常用工具（BeautifulSoup / Scrapy / Selenium）、数据解析、Scrapy 实战、数据清洗；4.1.3 是清洗理论、清洗工具（Pandas / NumPy / OpenRefine / Dask）、环境搭建、Pandas / NumPy 实战；4.1.4 是 Pandas 的读写、筛选去重缺失、转换、合并重塑、分组聚合、可视化；4.1.5 是可视化理论、Matplotlib 安装与基本绘图、Plotly 交互绘图、项目实战。</p>
+    </div>
+  </div>
+
+  <!-- 4.2 -->
+  <div class="tg">
+    <div class="tg-head">
+      <span class="tg-code">4.2.x</span>
+      <h3 class="tg-title" style="margin:0">数据采集和处理指导方案</h3>
+      <span class="pill doc">文档补全 · docx</span>
+      <span class="pill">10 min</span>
+    </div>
+    <div class="facts">
+      <span>素材 <b>指导方案 docx</b></span>
+      <span>上传 <b>docx</b></span>
+      <span>动作 <b>补全下划线空白</b></span>
+    </div>
+    <div class="cols">
+      <div>
+        <div class="kicker">作答步骤</div>
+        <ol>
+          <li>读空位前后的句子，判断要填的是<b>名词短语、方法步骤还是目标</b>。</li>
+          <li>找平行结构：同一节相邻条目的句式就是最好的模板（如“清洗：……”对“标准化：……”）。</li>
+          <li>用规范术语填短句，保持“请勿修改其他内容”。</li>
+        </ol>
+      </div>
+      <div>
+        <div class="kicker">高频易错点</div>
+        <ul>
+          <li>写成长篇大论，超出下划线空白或改变原句结构。</li>
+          <li>并列项不用顿号、句式不齐（例如“清洗、标准化、整合”三条节奏不同）。</li>
+          <li>只写“提高效率”这类空话，没有对应到该系统对象。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="kicker">示例填法（说明思路，非官方答案）</div>
+    <div class="memo">
+      <p><strong>4.2.1 智能零售：</strong>会员卡使用数据，包括【购买记录、积分、消费偏好等】；清洗：【去除重复、缺失和异常数据，统一格式】；标准化：【统一字段命名、单位和取值范围】；建模：【用机器学习算法进行销售预测、客户分群和库存优化】；最终达到【提高销售转化率、降低库存成本、提升客户满意度】的目标。</p>
+      <p><strong>4.2.2 医疗影像：</strong>【数据标注】；清洗与预处理：【去噪、归一化、统一分辨率与格式，剔除低质量影像】；模型训练与验证：【划分训练/验证/测试集，训练深度学习模型并交叉验证】；模型测试与优化：【用准确率、召回率等指标评估并调参优化】；提高【模型的识别准确率和泛化能力】。</p>
+      <p><strong>4.2.3 智能安防：</strong>确保【监控区域】无死角；建立安全的【视频存储与备份系统】；视频流预处理：【解码、抽帧、降噪与图像增强】；行为分析与异常检测：【用目标检测和行为识别模型识别异常行为并告警】；提升【检测准确率和实时响应速度】。</p>
+      <p><strong>4.2.4 自动驾驶：</strong>多传感器融合：【融合摄像头、激光雷达、毫米波雷达等数据并统一时空基准】；场景覆盖：【覆盖不同天气、光照、时段、地域及驾驶场景】；数据质量控制：【建立采集与标注质量检查规则，剔除不合格数据】；【标注人员培训】；形成【高质量、高精度训练】数据集。</p>
+      <p><strong>4.2.5 文化遗产：</strong>使用【Label Studio、LabelImg 等】标注工具；训练【深度学习】模型；组建【跨学科／复合型】团队；使用【加密技术】存储和传输数据；利用【VR/AR（虚拟现实／增强现实）】技术提供沉浸式体验。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 知识点速查 ============ -->
+<section class="sec" id="ref">
+  <div class="sec-head"><span class="sec-no">04</span><h2>知识点速查</h2></div>
+  <p class="sec-intro">按“考试里会写到代码里的 API”整理，左边是场景，右边是写法。标 ★ 的是高频考点，优先背。</p>
+
+  <div class="ref-h"><span class="tag">A</span><h3>Pandas 数据读取与清洗</h3></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>场景</th><th>写法</th><th>要点</th></tr></thead>
+      <tbody>
+        <tr><td>读 CSV / Excel</td><td class="mono">pd.read_csv('x.csv')<br>pd.read_csv('x.csv', encoding='gbk')<br>pd.read_excel('x.xlsx')</td><td>2.1.4 医疗数据是 GBK；一题多表用 <code class="inl">sheet_name=0/1</code> 或 <code class="inl">None</code></td></tr>
+        <tr><td>预览与结构</td><td class="mono">df.head() / df.info() / df.describe()<br>df.dtypes / df.shape</td><td><code class="inl">info()</code> 同时看非空数量与类型</td></tr>
+        <tr><td>缺失值</td><td class="mono">df.isnull().sum()<br>df.dropna() / df.dropna(subset=['Age'])<br>df['列'].fillna(method='ffill', inplace=True)<br>df['列'].ffill(inplace=True)</td><td>2.1.x 多为“删除含缺失的行”；1.1.2 是前向 + 后向填充</td></tr>
+        <tr><td>重复值</td><td class="mono">df.duplicated().sum()<br>df.drop_duplicates()</td><td>要“记录删除行数”时先存 <code class="inl">initial_rows</code>，删后再减</td></tr>
+        <tr><td>类型转换</td><td class="mono">df['Age'].astype(int)<br>pd.to_numeric(df['horsepower'], errors='coerce')</td><td><code class="inl">errors='coerce'</code> 把非法值变 NaN，再 dropna</td></tr>
+        <tr><td>条件筛选</td><td class="mono">df[df['Age'].between(18, 70)]<br>df[df['SensorType'].isin([...])]<br>df[(A) &amp; (B) | (C)]</td><td><code class="inl">between</code> 两端都含；布尔运算必须加括号</td></tr>
+        <tr><td>新增列（条件）</td><td class="mono">df['级别'] = np.where(cond, '高', '低')</td><td>异常标记：<code class="inl">np.where(cond, True, False)</code>，再 <code class="inl">.sum()</code> 计数</td></tr>
+        <tr><td>★ 区间划分</td><td class="mono">pd.cut(df['BMI'], bins=bins, labels=labels, right=False)<br>pd.cut(df['Age'], bins=[18,26,36,46,56,66,np.inf],<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;labels=['18-25','26-35','36-45','46-55','56-65','65+'], right=False)</td><td>左闭右开；“≤25岁”用 26 作切点；<code class="inl">right=False</code> 别漏</td></tr>
+        <tr><td>频数统计</td><td class="mono">df['列'].value_counts()<br>df['列'].value_counts().sort_index()</td><td>占比 = 该组计数 / <code class="inl">len(df)</code></td></tr>
+        <tr><td>★ 分组聚合</td><td class="mono">df.groupby('列')['值'].mean()<br>df.groupby('列')['值'].agg(['count', 'mean'])<br>df.groupby([...])[['a','b']].mean()<br>df.groupby('列')['值'].apply(lambda x:(x=='A').mean())</td><td>多列聚合用双层中括号；分组内占比用 <code class="inl">apply + mean</code></td></tr>
+        <tr><td>交叉表 / 展开</td><td class="mono">df.groupby(['Location','SensorType'])['Value']<br>&nbsp;&nbsp;.mean().unstack()<br>df.groupby('疾病类型')['治疗结果'].value_counts().unstack()</td><td><code class="inl">unstack()</code> 把内层索引转成列，输出透视表</td></tr>
+        <tr><td>相关 / 统计描述</td><td class="mono">df.corr() / df.describe()</td><td>箱线图 / IQR 描述见下一组</td></tr>
+        <tr><td>时间处理</td><td class="mono">pd.to_datetime(df['日期'])<br>(df['诊断日期'] - df['就诊日期']).dt.days<br>df['时间戳'].dt.hour<br>pd.to_datetime(serial, unit='D', origin='1899-12-30')</td><td>日期先转 datetime 再相减；Excel 序列号按 1899-12-30 起算</td></tr>
+        <tr><td>改列名 / 删列</td><td class="mono">df.rename(columns={'病人ID': '患者ID'}, inplace=True)<br>df.drop(columns=['is_abnormal'])<br>df.columns = df.columns.str.strip()</td><td>列名有空格先用 <code class="inl">str.strip()</code>；删除标记列再保存</td></tr>
+        <tr><td>★ 标准化</td><td class="mono">(x - x.mean()) / x.std()<br>StandardScaler().fit_transform(df[cols])</td><td>2.1.1 / 2.1.2；结果要赋回 <code class="inl">df[cols]</code></td></tr>
+        <tr><td>★ 归一化</td><td class="mono">MinMaxScaler().fit_transform(df[cols])</td><td>2.1.3 / 2.1.4；缩放到 [0,1]</td></tr>
+        <tr><td>编码</td><td class="mono">pd.get_dummies(df, drop_first=True)<br>LabelEncoder().fit_transform(s)</td><td>2.1.5 与 2.2.x 用；分类特征转数值</td></tr>
+        <tr><td>保存</td><td class="mono">df.to_csv('x.csv', index=False)<br>df.to_csv('x.txt', index=False, sep='\t')<br>df.to_excel('x.xlsx', index=False)</td><td>默认 <code class="inl">index=True</code> 会多一列，考试一律 <code class="inl">index=False</code></td></tr>
+        <tr><td>IQR 异常值</td><td class="mono">Q1 = df[numeric_cols].quantile(0.25)<br>Q3 = df[numeric_cols].quantile(0.75)<br>IQR = Q3 - Q1<br>df[~((df &lt; Q1-1.5*IQR) | (df &gt; Q3+1.5*IQR)).any(axis=1)]</td><td>按列广播；<code class="inl">.any(axis=1)</code> 标记整行有任一列异常</td></tr>
+        <tr><td>训练集划分</td><td class="mono">train_test_split(X, y, test_size=0.2, random_state=42)</td><td>8:2 写法；<code class="inl">random_state=42</code> 与框架一致</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ref-h"><span class="tag">B</span><h3>可视化</h3></div>
+  <div class="code">
+    <div class="code-bar"><span>matplotlib / pandas.plot</span><button class="copy" data-target="#cvis" type="button">复制</button></div>
+    <pre id="cvis"><code>import matplotlib.pyplot as plt
+df.groupby('疾病类型')['治疗结果'].value_counts().unstack().plot(kind='bar', stacked=True)
+plt.scatter(data['年龄'], data['疾病严重程度'])
+data['How often do you exercise?'].value_counts().plot.pie(autopct='%1.1f%%', startangle=90)
+sns.boxplot(x=data[col])                      # 2.1.3 箱线图看异常值
+plt.title('标题'); plt.xlabel('x'); plt.ylabel('y'); plt.legend(); plt.show()
+# 中文标题：fontproperties=matplotlib.font_manager.FontProperties(fname='C:/Windows/Fonts/simhei.ttf')</code></pre>
+  </div>
+
+  <div class="ref-h"><span class="tag">C</span><h3>scikit-learn 建模与评估</h3></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>环节</th><th>API / 写法</th><th>对应题目</th></tr></thead>
+      <tbody>
+        <tr><td>分类模型</td><td class="mono">LogisticRegression(max_iter=1000)</td><td>2.2.1</td></tr>
+        <tr><td>回归模型</td><td class="mono">LinearRegression()<br>RandomForestRegressor(n_estimators=100, random_state=42)<br>DecisionTreeRegressor(random_state=42)<br>XGBRegressor(n_estimators=1000, learning_rate=0.05, max_depth=5, subsample=0.8, colsample_bytree=0.8)</td><td>2.2.2 / 2.2.3 / 2.2.5 / 2.2.4</td></tr>
+        <tr><td>管道</td><td class="mono">Pipeline([('scaler', StandardScaler()), ('linreg', LinearRegression())])</td><td>2.2.2</td></tr>
+        <tr><td>训练 / 预测</td><td class="mono">model.fit(X_train, y_train)<br>model.predict(X_test)<br>model.score(X_test, y_test)</td><td>2.2.x</td></tr>
+        <tr><td>模型保存</td><td class="mono">with open('x_model.pkl', 'wb') as f: pickle.dump(model, f)<br>joblib.dump(model, 'x_model.pkl')</td><td>2.2.1–2.2.3、2.2.5 / 2.2.4</td></tr>
+        <tr><td>不平衡处理</td><td class="mono">SMOTE(random_state=42).fit_resample(X_train, y_train)</td><td>2.2.1</td></tr>
+        <tr><td>分类评估</td><td class="mono">classification_report(y_test, y_pred, zero_division=1)<br>accuracy_score(y_test, y_pred)</td><td>2.2.1</td></tr>
+        <tr><td>回归评估</td><td class="mono">mean_squared_error(y_test, y_pred)<br>mean_absolute_error(y_test, y_pred)<br>r2_score(y_test, y_pred)</td><td>2.2.2–2.2.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cols" style="margin-top:14px">
+    <div>
+      <div class="kicker">指标含义（写报告用）</div>
+      <ul>
+        <li><b>准确率 Accuracy</b>：预测对的样本 / 总样本；类别不平衡时会虚高。</li>
+        <li><b>精确率 Precision</b>：判为正类里真正是正类的比例（查得准）。</li>
+        <li><b>召回率 Recall</b>：真实正类里被找出来的比例（查得全）。</li>
+        <li><b>F1-score</b>：精确率与召回率的调和平均。</li>
+        <li><b>support</b>：该类别在测试集中的真实样本数。</li>
+        <li><b>MSE</b>、<b>MAE</b>：误差平方 / 绝对值平均，越小越好。</li>
+        <li><b>R²</b>：拟合优度，越接近 1 越好，可为负。</li>
+      </ul>
+    </div>
+    <div>
+      <div class="kicker">报告常用判断</div>
+      <ul>
+        <li>训练集得分高、测试集得分低 → 过拟合；两者都低 → 欠拟合。</li>
+        <li>多数类 recall 高、少数类 recall 低 → 类别不平衡。</li>
+        <li>SMOTE 后少数类 recall 升、precision 可能降，要对比说明。</li>
+        <li>XGBoost / 随机森林通常比线性模型得分高，可在改进建议里做对比。</li>
+        <li>MSE 受量纲影响大，报告里要与 R² 一起看。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ref-h"><span class="tag">D</span><h3>ONNX Runtime 与图像处理</h3></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>环节</th><th>写法</th><th>要点</th></tr></thead>
+      <tbody>
+        <tr><td>加载模型</td><td class="mono">ort.InferenceSession('model.onnx')<br>onnxruntime.InferenceSession('mnist.onnx')</td><td>模型文件、标签文件、测试图片通常在素材目录同一层</td></tr>
+        <tr><td>取输入输出名</td><td class="mono">sess.get_inputs()[0].name<br>sess.get_outputs()[0].name</td><td>输入形状看 <code class="inl">get_inputs()[0].shape</code></td></tr>
+        <tr><td>读图</td><td class="mono">Image.open('img_test.jpg').convert('RGB')<br>Image.open('img_test.png').convert('L')</td><td>分类模型 RGB；MNIST 28×28 与表情 64×64 灰度</td></tr>
+        <tr><td>预处理</td><td class="mono">img.resize((28, 28))<br>np.array(img, dtype=np.float32)<br>np.expand_dims(arr, axis=0)<br>np.transpose(img, (2, 0, 1))<br>(image - 127) / 128</td><td>形状必须匹配模型输入；分类模型 <code class="inl">(1,3,224,224)</code></td></tr>
+        <tr><td>推理</td><td class="mono">sess.run([output_name], {input_name: arr})[0]<br>sess.run(None, {input_name: arr})</td><td>返回列表，取 <code class="inl">[0]</code>；<code class="inl">None</code> 表示返回全部输出</td></tr>
+        <tr><td>后处理</td><td class="mono">scipy.special.softmax(output, axis=-1)<br>np.argmax(prob)<br>np.argsort(prob)[-5:][::-1]</td><td>softmax 得概率；Top-5 概率 = <code class="inl">prob[idx]</code></td></tr>
+        <tr><td>标签回查</td><td class="mono">labels[predicted_idx]<br>list(emotion_table.keys())[label]</td><td>labels 来自 <code class="inl">labels.txt</code> 逐行 <code class="inl">strip()</code></td></tr>
+        <tr><td>OpenCV 人脸检测</td><td class="mono">cv2.imread(path)<br>cv2.cvtColor(img, cv2.COLOR_BGR2RGB)<br>cv2.resize(img, (320, 240))<br>cv2.rectangle(img, (x1,y1), (x2,y2), (255,255,0), 4)<br>cv2.imwrite(out_path, img)</td><td>3.2.5；BGR→RGB；阈值 0.7；最后统计 <code class="inl">sum += boxes.shape[0]</code></td></tr>
+        <tr><td>文件系统</td><td class="mono">if not os.path.exists(result_path): os.makedirs(result_path)<br>os.listdir(path) / os.path.join(a, b)</td><td>结果目录 <code class="inl">./detect_imgs_results_onnx</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ref-h"><span class="tag">E</span><h3>文档题常用术语</h3></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>文档</th><th>必须出现的要点</th></tr></thead>
+      <tbody>
+        <tr><td>数据清洗规范</td><td>缺失值（删除 / 均值·中位数·众数 / 前后向填充）、异常值（IQR·箱线图·业务阈值）、重复值（整行去重并记录行数）、格式与类型统一、标准化 / 归一化</td></tr>
+        <tr><td>数据标注规范</td><td>标注对象、标签类别与定义、标注格式与命名、人员培训与统一口径、双人标注 / 抽样复核、训练测试划分（8:2、随机种子）、脱敏与合规</td></tr>
+        <tr><td>特征工程规范</td><td>按业务相关性与特征重要性选特征、构造衍生特征、编码（One-Hot / LabelEncoder）、缺失与异常处理、先划分后变换避免数据泄漏</td></tr>
+        <tr><td>模型测试报告</td><td>性能指标（分类：precision / recall / F1 / support；回归：训练集得分、测试集得分、MSE、MAE、R²）、错误分析（不平衡、特征、噪声、过拟合、调参）、改进建议（特征工程、重采样、调参、换模型、交叉验证）</td></tr>
+        <tr><td>人机交互方案</td><td>输入引导与校验、预处理自动化、Top-K / 可视化结果、低置信度人工复核、反馈闭环、低时延与隐私安全、界面分区与操作流程</td></tr>
+        <tr><td>业务优化方案</td><td>问题现象 + 不满原因、目标指标、数据层、模型层、工程层、交互层、评估迭代、预期效果（量化）</td></tr>
+        <tr><td>培训大纲学习目标</td><td>了解 / 理解 / 掌握 / 能运用 + 本章概念、工具或方法</td></tr>
+        <tr><td>数据采集与处理指导</td><td>数据源、采集方法（API、传感器 / IoT、日志、调查）、预处理（清洗、标准化、整合）、安全合规（加密、访问控制、匿名化）、存储管理、分析应用、持续更新</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 05 交付与考场清单 ============ -->
+<section class="sec" id="delivery">
+  <div class="sec-head"><span class="sec-no">05</span><h2>交付规范与考场清单</h2></div>
+  <p class="sec-intro">考试在 Windows 10 虚拟机中完成，主机要求 i5 及以上、内存不少于 16GB。Jupyter 工作目录是 <code class="inl">D:\jupyter_notebook</code>，在终端输入 <code class="inl">jupyter notebook</code> 启动。</p>
+
+  <h3>文件夹、文件名与导出</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>事项</th><th>要求</th></tr></thead>
+      <tbody>
+        <tr><td>考生文件夹</td><td>桌面新建文件夹，命名 <b>准考证号 + 身份证号后六位</b>（题干也写作“身份证后 6 位”），所有结果文件保存在其中</td></tr>
+        <tr><td>ipynb 修改规则</td><td>只在下划线上填代码，<b>不要</b>增删或改动框架里的其他代码；保持原有变量名与注释</td></tr>
+        <tr><td>导出 html</td><td>Jupyter 中 <b>File → Download as → HTML (.html)</b>，以题号命名（如 1.1.1.html），确认运行结果都在页面里</td></tr>
+        <tr><td>结果截图</td><td>用 Windows 附件 → 截图工具（或 Win+Shift+S），<b>只截输出结果区域</b>，不要截代码；另存为 JPG，文件名按题干（如 1.1.1-1.jpg）</td></tr>
+        <tr><td>清洗后 CSV</td><td>由代码保存到考生文件夹（如 cleaned_sensor_data.csv、cleaned_credit_data.csv、cleaned_user_behavior_data.csv、cleaned_vehicle_traffic_data.csv、2.1.x_cleaned_data.csv），保存时 <code class="inl">index=False</code></td></tr>
+        <tr><td>答题卷 docx</td><td>不修改模板结构，只在指定单元格 / 下划线上填写；另存为与题号一致的名称（如 2.2.1.docx、4.1.1.docx）</td></tr>
+        <tr><td>上传核对</td><td>逐题打开界面底部“答案上传”，按清单上传并点“查看”确认；文件数量与名称以清单为准</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>各任务群上传清单对照</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>任务群</th><th>平台清单中的上传文件</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td><span class="code-id">1.1.x</span></td><td>1.1.x.html + 截图 1.1.x-1…N.jpg +（1.1.2–1.1.5）cleaned_*.csv</td><td>截图数因题而异：1.1.2 两张、1.1.3 两张、1.1.4 三张、1.1.5 五张</td></tr>
+        <tr><td><span class="code-id">1.2.x</span></td><td>1.2.x.docx</td><td>只交一份论述答题卷</td></tr>
+        <tr><td><span class="code-id">2.1.x</span></td><td>2.1.x.html + 2.1.x.docx</td><td>cleaned csv 由代码生成并留在考生文件夹</td></tr>
+        <tr><td><span class="code-id">2.2.x</span></td><td>2.2.x.html + 2.2.x.docx</td><td>model.pkl / results.txt / report.txt 按代码生成</td></tr>
+        <tr><td><span class="code-id">3.1.x</span></td><td>3.1.x.docx</td><td>报告 + 三个优化方向合在同一份模板里</td></tr>
+        <tr><td><span class="code-id">3.2.x</span></td><td>3.2.x.html + 3.2.x.docx + 3.2.x-1.jpg</td><td>3.2.5 另有检测结果图片，按题干与平台清单上传</td></tr>
+        <tr><td><span class="code-id">4.1.x</span></td><td>4.1.x.docx</td><td>只补学习目标，不改模板</td></tr>
+        <tr><td><span class="code-id">4.2.x</span></td><td>4.2.x.docx</td><td>只补下划线空白，不改模板</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>时间分配建议</h3>
+  <p>若按“每个任务群抽 1 题”计，8 题合计 <b>160 分钟</b>：1.1 与 1.2 各 30 分钟，2.1、2.2、3.1、3.2 各 20 分钟，4.1、4.2 各 10 分钟。考试开始先看整张卷子，把 4.1 / 4.2 这类 10 分钟的文档题和 1.2 的论述题放在前面快速拿下，把需要跑代码的题留足运行时间；每道代码题里先拿“读数据、保存、简单统计”这些低风险空，再攻复杂逻辑。</p>
+
+  <h3>考前自检清单</h3>
+  <div class="chk" id="chk">
+    <label><input type="checkbox" data-key="folder"><span>已建好“准考证号+身份证号后六位”考生文件夹，所有结果都在里面。</span></label>
+    <label><input type="checkbox" data-key="ipynb"><span>每个 ipynb 只填了下划线，没有改动框架的其它代码或变量名。</span></label>
+    <label><input type="checkbox" data-key="runall"><span>每道代码题 Run All 一遍，输出里没有红色报错，数值与截图一致。</span></label>
+    <label><input type="checkbox" data-key="html"><span>已用 File → Download as → HTML (.html) 导出并按题号命名。</span></label>
+    <label><input type="checkbox" data-key="jpg"><span>截图只截输出区域、另存为 JPG，文件名与题干一一对应。</span></label>
+    <label><input type="checkbox" data-key="csv"><span>题干要求保存的 cleaned CSV 已生成在考生文件夹，且保存时 index=False。</span></label>
+    <label><input type="checkbox" data-key="docx"><span>docx 答题卷只填在指定单元格 / 下划线，模板文字未改，文件名正确。</span></label>
+    <label><input type="checkbox" data-key="upload"><span>按每题“答案上传”清单逐项上传，并点“查看”确认每个文件都在。</span></label>
+  </div>
+
+  <div class="card-note" style="margin-top:22px">
+    <p><strong>最后提醒：</strong>本手册依据目录中的 40 份模拟界面、素材代码框架与答题卷模板整理；示例代码与填空仅用于说明作答思路，必须按实际题目里给定的变量名、列名和文件名替换，不是官方标准答案。</p>
+  </div>
+</section>
+
+<div class="foot">
+  <span>依据 <span class="mono">D:\BaiduNetdiskDownload\3级</span> 的 40 份模拟界面与素材整理</span>
+  <span class="mono">人工智能训练师 · 三级 / 实操</span>
+</div>
+
+</main>
+
+<script>
+(function(){
+  // copy buttons
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var target = document.querySelector(btn.getAttribute('data-target'));
+      if(!target) return;
+      var text = target.innerText;
+      var done = false;
+      var finish = function(ok){
+        var old = '复制';
+        btn.textContent = ok ? '已复制' : '请手动选中';
+        setTimeout(function(){ btn.textContent = old; }, 1500);
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ finish(true); }, function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        try{
+          var range = document.createRange();
+          range.selectNodeContents(target);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          var ok = document.execCommand && document.execCommand('copy');
+          finish(!!ok);
+        }catch(e){ finish(false); }
+      }
+    });
+  });
+
+  // checklist persistence (best-effort; page works without storage)
+  var KEY = 'ail3-checklist-v1';
+  var state = {};
+  try{ state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }catch(e){ state = {}; }
+  document.querySelectorAll('#chk input').forEach(function(cb){
+    var k = cb.getAttribute('data-key');
+    if(state && state[k]) cb.checked = true;
+    cb.addEventListener('change', function(){
+      state = state || {};
+      state[k] = cb.checked;
+      try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+    });
+  });
+})();
+</script>
