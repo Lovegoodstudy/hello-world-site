@@ -1,6 +1,14 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>人工智能训练师三级实操备考手册</title>
+<meta name="description" content="人工智能训练师三级实操考试备考手册：40 道模拟题的 8 个任务群结构、五类作答形态、逐类答题技巧、Pandas / scikit-learn / ONNX Runtime 知识点速查与考场交付清单。">
 <meta name="claude:search" content="人工智能训练师三级实操考试备考页面：汇总 40 道试题的 8 个任务群结构、五类作答形态，以及每类题型的作答步骤、易错点、Pandas 与 scikit-learn 与 ONNX Runtime 的知识点速查、交付文件与考场清单。适合考前熟悉题型、查答题模板和知识点。">
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#F3F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A131C" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
 <style>
   :root{
@@ -126,6 +134,7 @@
     border-radius:999px;
   }
   .nav a:hover{background:var(--accent-soft);color:var(--accent-strong)}
+  .nav a.active{background:var(--accent-soft);color:var(--accent-strong);font-weight:500}
   .nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
   .masthead{padding-block:52px 38px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
@@ -495,9 +504,192 @@
     gap:6px 24px;
   }
   .foot .mono{font-size:11.5px}
+
+  /* ============ 移动端设计（≤640px） ============ */
+  .m-progress,.m-nav,.to-top{display:none}
+
+  @media (max-width:640px){
+    html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    body{
+      font-size:15.5px;
+      line-height:1.78;
+      padding-left:max(14px,env(safe-area-inset-left,0px));
+      padding-right:max(14px,env(safe-area-inset-right,0px));
+      padding-bottom:calc(58px + env(safe-area-inset-bottom,0px));
+      -webkit-tap-highlight-color:transparent;
+    }
+    body::before{z-index:45}
+    section[id], header[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--topbar-h,44px) + 10px)}
+
+    /* 顶栏：只保留品牌与阅读进度，章节导航移到屏幕底部 */
+    .topbar{z-index:50}
+    .topbar .wrap{gap:10px;padding-block:9px;overflow:visible;min-height:42px}
+    .brand{font-size:10.5px;letter-spacing:.08em}
+    .nav{display:none}
+    .m-progress{
+      display:block;position:absolute;left:0;right:0;bottom:-1px;height:2px;
+      background:var(--accent);transform-origin:0 50%;transform:scaleX(0);
+      pointer-events:none;z-index:2;border-radius:0 2px 2px 0;
+    }
+
+    /* 首屏 */
+    .masthead{padding-block:28px 24px}
+    .masthead::after{width:250px;height:200px;right:-110px;top:-30px;opacity:.45}
+    .eyebrow{font-size:10.5px;letter-spacing:.12em;gap:8px}
+    .eyebrow::before{width:18px}
+    h1{font-size:clamp(1.88rem,8.6vw,2.3rem);line-height:1.26;margin-top:10px}
+    h1 .thin{font-size:.45em;margin-bottom:4px}
+    .lead{font-size:.95rem;line-height:1.78;margin-top:14px}
+    .stats{
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      margin-top:20px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);
+    }
+    .stat{padding:11px 10px 9px !important;border-left:1px solid var(--line) !important;border-top:1px solid var(--line) !important}
+    .stat:nth-child(3n+1){border-left:0 !important}
+    .stat:nth-child(-n+3){border-top:0 !important}
+    .stat b{font-size:1.28rem}
+    .stat span{font-size:10.8px;margin-top:2px;line-height:1.5}
+
+    /* 章节节奏 */
+    .sec{padding-block:34px 4px}
+    .sec + .sec{margin-top:28px}
+    .sec-head{gap:9px;align-items:center;margin-bottom:4px}
+    .sec-no{font-size:10.5px;padding:2px 6px;border:1px solid var(--line-strong);border-radius:4px;background:var(--surface)}
+    h2{font-size:1.46rem;line-height:1.3}
+    .sec-intro{font-size:14.6px;line-height:1.75;margin-top:10px}
+    h3{font-size:1.14rem;margin-top:28px;line-height:1.42}
+    .kicker{margin-top:20px;font-size:10.5px}
+    p{margin:10px 0}
+    .card-note{padding:12px 14px;margin-top:14px;font-size:13.8px;border-radius:8px}
+    .memo{padding-left:13px;font-size:14.2px;line-height:1.76}
+    .memo p{margin:6px 0}
+
+    /* 模块与题型卡片 */
+    .modules{gap:10px;margin-top:14px}
+    .mod{padding:13px 14px 10px;border-radius:8px}
+    .mod ul{font-size:13px}
+    .mod li{padding:6px 0;gap:8px}
+    .mod li .code-id{width:34px;font-size:11.5px}
+
+    .type-grid{grid-template-columns:1fr;gap:10px;margin-top:14px}
+    .type{padding:13px 14px 12px;border-radius:8px}
+    .type .count{font-size:1.5rem}
+    .type .count small{font-size:11.5px}
+    .type h4{font-size:14px}
+    .type p{font-size:13px}
+
+    /* 任务群：标题条吸顶 */
+    .tg{margin-top:26px;padding-top:0}
+    .tg-head{
+      position:sticky;
+      top:calc(env(safe-area-inset-top,0px) + var(--topbar-h,44px));
+      z-index:20;
+      flex-wrap:nowrap;align-items:center;gap:8px;
+      margin-left:calc(-1 * max(14px,env(safe-area-inset-left,0px)));
+      margin-right:calc(-1 * max(14px,env(safe-area-inset-right,0px)));
+      padding:8px max(14px,env(safe-area-inset-right,0px)) 8px max(14px,env(safe-area-inset-left,0px));
+      background:var(--bg);
+      border-bottom:1px solid var(--line);
+    }
+    .tg-head .pill{display:none}
+    .tg-code{font-size:11.5px;padding:2px 7px;flex:none}
+    .tg-title{font-size:1.04rem;line-height:1.4;flex:1;min-width:0}
+    .facts{gap:4px 14px;font-size:12.5px;margin-top:8px;line-height:1.65}
+    .cols{gap:0;margin-top:4px}
+    .cols > div + div{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+    .cols li{font-size:14.3px;line-height:1.74;margin:5px 0}
+    .cols p{font-size:14.3px}
+
+    /* 代码块：横向滑动 */
+    .code{border-radius:8px}
+    .code-bar{padding:7px 10px;font-size:10.5px;gap:8px}
+    .code-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+    .code-bar span::after{content:" · 可左右滑动";font-size:10px;color:var(--code-dim);opacity:.75}
+    .copy{padding:6px 12px;font-size:11px;min-height:30px;flex:none}
+    .code pre{padding:12px 12px 14px;font-size:11.6px;line-height:1.72;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--code-line) transparent}
+    code.inl{font-size:.84em;padding:1px 4px}
+
+    /* 数据表格：窄屏改为卡片 */
+    .tbl-wrap{margin-top:12px;border:0;border-radius:0;background:transparent;overflow:visible}
+    .tbl-wrap table{display:block;min-width:0;width:100%;font-size:14px}
+    .tbl-wrap thead{display:none}
+    .tbl-wrap tbody{display:grid;gap:10px}
+    .tbl-wrap tr{display:block;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:2px 13px}
+    .tbl-wrap td{display:block;padding:8px 0;border-bottom:1px dotted var(--line);font-size:13.8px;line-height:1.68}
+    .tbl-wrap tr td:last-child{border-bottom:0}
+    .tbl-wrap td::before{
+      content:attr(data-label);
+      display:block;
+      font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.07em;
+      color:var(--muted);line-height:1.5;margin-bottom:1px;
+    }
+    .tbl-wrap td:empty{display:none}
+    .tbl-wrap td .mono,.tbl-wrap td.mono{font-size:12.2px;line-height:1.72;overflow-wrap:anywhere;word-break:break-word}
+    .tbl-wrap td .sm{font-size:12.5px}
+
+    /* 目录与自检清单 */
+    details.idx{border-radius:8px}
+    details.idx summary{padding:12px 14px;font-size:13.8px;min-height:46px;align-items:center}
+    .idx-grid{padding:2px 14px 10px}
+    .idx-grid div{font-size:13px;line-height:1.6;padding:7px 0;gap:8px}
+    .idx-grid .code-id{width:36px;font-size:11.5px}
+    .chk{gap:8px}
+    .chk label{padding:11px 12px;font-size:14px;gap:10px;border-radius:8px;min-height:46px}
+    .chk input{width:18px;height:18px;margin-top:3px}
+
+    /* 页脚 */
+    .foot{margin-top:30px;padding-block:18px 14px;font-size:12px;gap:4px 16px;flex-direction:column}
+    .foot .mono{font-size:11px}
+
+    /* 底部章节导航 */
+    .m-nav{
+      display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+      position:fixed;left:0;right:0;bottom:0;z-index:40;
+      background:var(--surface);
+      border-top:1px solid var(--line);
+      padding-bottom:env(safe-area-inset-bottom,0px);
+      padding-left:env(safe-area-inset-left,0px);
+      padding-right:env(safe-area-inset-right,0px);
+      box-shadow:0 -8px 24px rgba(17,32,46,.07);
+    }
+    .m-nav a{
+      position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+      min-height:56px;padding:7px 2px 5px;
+      text-decoration:none;color:var(--muted);
+      -webkit-tap-highlight-color:transparent;
+    }
+    .m-nav a .n{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.08em;line-height:1.3}
+    .m-nav a .t{font-size:12px;font-weight:500;letter-spacing:.03em;line-height:1.3}
+    .m-nav a.active{color:var(--accent-strong)}
+    .m-nav a.active .n{color:var(--accent)}
+    .m-nav a.active::before{content:"";position:absolute;top:0;left:28%;right:28%;height:2px;border-radius:0 0 2px 2px;background:var(--accent)}
+    .m-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:6px}
+
+    /* 回到顶部 */
+    .to-top{
+      display:flex;align-items:center;justify-content:center;
+      position:fixed;
+      right:max(14px,env(safe-area-inset-right,0px));
+      bottom:calc(58px + env(safe-area-inset-bottom,0px) + 12px);
+      width:42px;height:42px;padding:0;border-radius:50%;
+      border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-soft);
+      box-shadow:0 6px 20px rgba(17,32,46,.14);
+      cursor:pointer;z-index:35;
+      opacity:0;visibility:hidden;transform:translateY(8px);
+      transition:opacity .2s ease,transform .2s ease,visibility .2s;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .to-top.show{opacity:1;visibility:visible;transform:none}
+    .to-top:active{background:var(--surface-2)}
+    .to-top:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .to-top svg{width:20px;height:20px;display:block}
+  }
 </style>
+</head>
+<body>
 
 <div class="topbar">
+  <div class="m-progress" id="m-progress" aria-hidden="true"></div>
   <div class="wrap">
     <span class="brand">AI 训练师 · 三级实操</span>
     <nav class="nav" aria-label="页面目录">
@@ -1467,6 +1659,17 @@ plt.title('标题'); plt.xlabel('x'); plt.ylabel('y'); plt.legend(); plt.show()
 
 </main>
 
+<nav class="m-nav" aria-label="章节导航">
+  <a href="#overview" data-sec="overview"><span class="n">01</span><span class="t">全景</span></a>
+  <a href="#types" data-sec="types"><span class="n">02</span><span class="t">题型</span></a>
+  <a href="#skills" data-sec="skills"><span class="n">03</span><span class="t">技巧</span></a>
+  <a href="#ref" data-sec="ref"><span class="n">04</span><span class="t">速查</span></a>
+  <a href="#delivery" data-sec="delivery"><span class="n">05</span><span class="t">清单</span></a>
+</nav>
+<button class="to-top" id="to-top" type="button" aria-label="回到顶部" title="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
 <script>
 (function(){
   // copy buttons
@@ -1499,7 +1702,7 @@ plt.title('标题'); plt.xlabel('x'); plt.ylabel('y'); plt.legend(); plt.show()
   });
 
   // checklist persistence (best-effort; page works without storage)
-  var KEY = 'ail3-checklist-v1';
+  var KEY = 'ai-trainer-l3-checklist-v1';
   var state = {};
   try{ state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }catch(e){ state = {}; }
   document.querySelectorAll('#chk input').forEach(function(cb){
@@ -1511,5 +1714,72 @@ plt.title('标题'); plt.xlabel('x'); plt.ylabel('y'); plt.legend(); plt.show()
       try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
     });
   });
+
+  // 移动端：给表格单元格标注表头，窄屏下变成带标签的卡片
+  document.querySelectorAll('.tbl-wrap table').forEach(function(table){
+    var heads = Array.prototype.map.call(table.querySelectorAll('thead th'), function(th){ return th.textContent.trim(); });
+    table.querySelectorAll('tbody tr').forEach(function(tr){
+      Array.prototype.forEach.call(tr.children, function(td, i){
+        if(td.tagName === 'TD' && !td.hasAttribute('data-label')){
+          td.setAttribute('data-label', heads[i] || '');
+        }
+      });
+    });
+  });
+
+  // 阅读进度、章节高亮、吸顶高度与回顶按钮
+  var docEl = document.documentElement;
+  var topbar = document.querySelector('.topbar');
+  var progress = document.getElementById('m-progress');
+  var toTop = document.getElementById('to-top');
+  var navLinks = document.querySelectorAll('.m-nav a, .nav a');
+  var secIds = ['overview', 'types', 'skills', 'ref', 'delivery'];
+  var ticking = false;
+
+  function syncTopbarHeight(){
+    if(topbar) docEl.style.setProperty('--topbar-h', topbar.offsetHeight + 'px');
+  }
+  function updateScrollUI(){
+    ticking = false;
+    syncTopbarHeight();
+    var topH = topbar ? topbar.offsetHeight : 44;
+    var max = docEl.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    if(progress) progress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+
+    var probe = window.scrollY + topH + window.innerHeight * 0.3;
+    var current = secIds[0];
+    secIds.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el){
+        var top = el.getBoundingClientRect().top + window.scrollY;
+        if(top <= probe) current = id;
+      }
+    });
+    if(window.scrollY + window.innerHeight >= docEl.scrollHeight - 4) current = secIds[secIds.length - 1];
+    navLinks.forEach(function(a){
+      var on = a.getAttribute('href') === '#' + current;
+      a.classList.toggle('active', on);
+      if(on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    if(toTop) toTop.classList.toggle('show', window.scrollY > 560);
+  }
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(updateScrollUI);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('load', updateScrollUI);
+  if(toTop){
+    toTop.addEventListener('click', function(){
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try{ window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); }catch(e){ window.scrollTo(0, 0); }
+    });
+  }
+  updateScrollUI();
 })();
 </script>
+</body>
+</html>
